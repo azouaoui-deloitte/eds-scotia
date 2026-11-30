@@ -1,0 +1,8 @@
+{
+  "mappings": [
+    "/content/scotia/es-MX/:/es-MX/"
+  ],
+  "includes": [
+    "/content/scotia/es-MX/"
+  ]
+}
