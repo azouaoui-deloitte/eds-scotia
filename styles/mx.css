@@ -3,6 +3,8 @@
    Prod grid: Bootstrap-like containers 540 / 720 / 960 / 1200 at 576 / 768 / 992 / 1200 with
    15px gutters; mobile type scale from 599px down (prod mobile.css). */
 /* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-duplicate-selectors -- intentional layered responsive / state overrides; merging would reorder the cascade and break pixel parity */
+/* stylelint-disable property-no-deprecated -- clip: rect() kept for the legacy visually-hidden (sr-only) a11y pattern */
 
 /* prod font families (same names): "Scotia" = Scotia W (700 is the Headline face on prod),
    the 2024 web fonts declare a single normal face (bold requests are synthesised like prod) */
@@ -162,14 +164,14 @@ body.mx main a.button:any-link {
   display: inline-block;
   max-width: none;
   margin: 0;
-  border: 2px solid var(--mx-red);
+  border: 1px solid var(--mx-red);
   border-radius: 50px;
-  padding: 15px 30px;
+  padding: 18px 30px;
   background: var(--mx-red);
   color: #fff;
   font-family: var(--mx-sans);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 24px;
   text-align: center;
   white-space: normal;
@@ -1335,3 +1337,4907 @@ body.mx main > .section.mx-credito .default-content-wrapper > p:not(.button-wrap
   border: 0;
 }
 
+
+/* ---------- MX L1 Personas (cuentas / créditos / TDC / …) ---------- */
+
+/* Reuses mx-hero / mx-feature / mx-tiles / mx-boxes / mx-keys; L1 section tweaks only. */
+
+body.mx main > .section.mx-l1 {
+  padding-block: 0;
+}
+
+/* L1 heroes are single-slide product banners (~445px prod) — tighter than home rotator */
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card {
+  min-height: 445px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card-body {
+  padding: 48px 15px 60px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card-text {
+  padding: 36px 15px;
+  text-align: left;
+  max-width: 560px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero h2 {
+  font-size: 46px;
+  line-height: 52px;
+}
+
+body.mx main > .section.mx-l1-products,
+body.mx main > .section.mx-l1-keys,
+body.mx main > .section.mx-l1-help,
+body.mx main > .section.mx-l1-faq {
+  padding: 32px 0;
+}
+
+body.mx main > .section.mx-l1-keys {
+  padding: 0;
+}
+
+/* Match prod .key-points-6-items: 45px icons, 16/24 regular, strip ~127px */
+body.mx main > .section.mx-l1-keys .cards.mx-keys {
+  min-height: 127px;
+}
+
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-list {
+  align-items: flex-start;
+  min-height: 127px;
+}
+
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-card-media img {
+  width: 45px;
+  height: 45px;
+}
+
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-card-text,
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-card-text p {
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* prod keeps inline <b> emphasis on some key labels ("Tarjeta de Débito Digital") */
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-card-text strong {
+  font-family: var(--mx-sans);
+  font-weight: 700;
+}
+
+body.mx main > .section.mx-l1-keys > div > h2 {
+  text-align: center;
+  font-family: var(--mx-headline);
+  font-size: 32px;
+  margin: 32px 0 24px;
+}
+
+body.mx main > .section.mx-l1-keys .cards.mx-keys .mx-card {
+  padding: 0 12px 8px;
+}
+
+/* prod content container = 1280px (25px side gutters when narrower) */
+body.mx main > .section.mx-l1-products > div,
+body.mx main > .section.mx-l1-keys > div,
+body.mx main > .section.mx-l1-help > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* prod legal / FAQ ("Información adicional") uses the narrower 1140px container */
+body.mx main > .section.mx-l1-faq > div {
+  max-width: min(1140px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* ---------- L1 product cards (prod .card_product-card) ---------- */
+.cards.mx-products .mx-list,
+body.mx .section.mx-l1-products .cards.mx-feature .mx-list,
+body.mx .section.mx-l1-products .cards.mx-products .mx-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  place-items: stretch stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Prod cards ~375px; avoid stretching a lone card across the row */
+.cards.mx-products .mx-list:has(> .mx-card:only-child) {
+  grid-template-columns: minmax(0, 375px);
+}
+
+/* Créditos TDC teaser: prod centers the lone card in its row (card center = container center) */
+body.mx main > .section.mx-l1-anchor-tdc .cards.mx-products .mx-list:has(> .mx-card:only-child) {
+  grid-template-columns: minmax(0, 375px);
+  justify-content: center;
+}
+
+.cards.mx-products .mx-card,
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card,
+body.mx .section.mx-l1-products .cards.mx-products .mx-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #333;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: rgb(60 64 67 / 8%) 0 1px 1px 0, rgb(60 64 67 / 16%) 0 1px 3px 1px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.cards.mx-products .mx-card:hover,
+.cards.mx-products .mx-card:focus-within,
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card:hover {
+  box-shadow: rgb(60 64 67 / 12%) 0 2px 4px 0, rgb(60 64 67 / 22%) 0 4px 10px 2px;
+  transform: translateY(-2px);
+}
+
+.cards.mx-products .mx-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cards.mx-products .mx-card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 180px;
+  flex: none;
+  overflow: hidden;
+  background: #0f6b5c; /* TDC green banner fallback */
+}
+
+.cards.mx-products .mx-card-media picture,
+.cards.mx-products .mx-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+/* Icon-led product cards (servicios SVGs) — not photo banners */
+.cards.mx-products .mx-card-media:has(img[src$=".svg"]),
+.cards.mx-products .mx-card-media:has(img[src*=".svg?"]) {
+  height: auto;
+  min-height: 96px;
+  padding: 28px 24px 8px;
+  background: #fff;
+}
+
+.cards.mx-products .mx-card-media img[src$=".svg"],
+.cards.mx-products .mx-card-media img[src*=".svg?"] {
+  width: auto;
+  max-width: 72px;
+  height: 64px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.cards.mx-products .mx-card-body,
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card-body,
+body.mx .section.mx-l1-products .cards.mx-products .mx-card-body {
+  background: transparent !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  position: relative;
+}
+
+.cards.mx-products h3,
+body.mx .section.mx-l1-products .cards.mx-products h3 {
+  margin: 0 0 8px;
+  font-family: var(--mx-regular), Scotia, Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  color: #333;
+}
+
+.cards.mx-products .mx-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards.mx-products ul {
+  margin: 0 0 12px;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.cards.mx-products li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 28px;
+  font-family: var(--mx-regular), Scotia, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  list-style: none;
+  background: url('../icons/mx-checkmark.svg') left 4px / 13px 9px no-repeat;
+}
+
+/* Red arrow CTA — signature MX.
+   AEM strips .mx-card-cta; decorateText may mark empty-link paras as .mx-link */
+.cards.mx-products .mx-card-cta,
+.cards.mx-products .mx-card-text > p.mx-link,
+.cards.mx-products .mx-card-text > p:has(> a:only-child):last-child {
+  margin: auto 0 0;
+  padding-top: 8px;
+  text-align: right;
+  line-height: 0;
+}
+
+.cards.mx-products .mx-card-cta a,
+.cards.mx-products .mx-card-text > p.mx-link a,
+.cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button) {
+  display: inline-block;
+  width: 26px;
+  height: 21px;
+  background: url('../icons/mx-arrow-right.svg') center / contain no-repeat;
+  text-indent: -9999px;
+  overflow: hidden;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.cards.mx-products .mx-card:hover .mx-card-cta a,
+.cards.mx-products .mx-card:hover .mx-card-text > p.mx-link a,
+.cards.mx-products .mx-card-cta a:hover,
+.cards.mx-products .mx-card-text > p.mx-link a:hover {
+  transform: translateX(3px);
+  opacity: 0.9;
+}
+
+.cards.mx-products .mx-card-cta a:focus-visible,
+.cards.mx-products .mx-card-text > p.mx-link a:focus-visible {
+  outline: 2px solid #ec111a;
+  outline-offset: 3px;
+}
+
+/* Kill charcoal tile buttons if any residual .button sneaks in */
+.cards.mx-products a.button:any-link {
+  display: none !important;
+}
+
+/* Section H2 with red filet (prod .block-title-line) */
+body.mx main > .section.mx-l1-products > div > h2,
+body.mx main > .section.mx-l1-consejos > div > h2 {
+  position: relative;
+  margin: 0 0 16px;
+  padding-top: 14px;
+  font-family: var(--mx-headline);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-products > div > h2::before,
+body.mx main > .section.mx-l1-consejos > div > h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: #ec111a;
+}
+
+/* Intro under H2 — AEM strips .mx-section-intro class, keep structural selector */
+body.mx main > .section.mx-l1-products .mx-section-intro,
+body.mx main > .section.mx-l1-products > div > h2 + p,
+body.mx main > .section.mx-l1-products > .default-content-wrapper > h2 + p {
+  margin: 0 0 24px;
+  max-width: 920px;
+  font-family: var(--mx-regular), Scotia, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+/* Consejos y Herramientas — two-column tip links */
+body.mx main > .section.mx-l1-consejos {
+  padding: 24px 0 40px;
+}
+
+body.mx main > .section.mx-l1-consejos > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body.mx .section.mx-l1-consejos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.mx .section.mx-l1-consejos td {
+  width: 50%;
+  vertical-align: top;
+  padding: 0 24px 0 0;
+}
+
+body.mx .section.mx-l1-consejos td p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+body.mx .section.mx-l1-consejos td ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.mx .section.mx-l1-consejos td a {
+  color: #551a8b;
+  text-decoration: underline;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+body.mx .section.mx-l1-consejos td a:hover {
+  color: #ec111a;
+}
+
+@media (width <= 1023px) {
+  .cards.mx-products .mx-list,
+  body.mx .section.mx-l1-products .cards.mx-feature .mx-list,
+  body.mx .section.mx-l1-products .cards.mx-products .mx-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 767px) {
+  .cards.mx-products .mx-list,
+  body.mx .section.mx-l1-products .cards.mx-feature .mx-list,
+  body.mx .section.mx-l1-products .cards.mx-products .mx-list,
+  body.mx .section.mx-l1-consejos td {
+    display: block;
+    width: 100%;
+    padding: 0 0 16px;
+  }
+
+  body.mx main > .section.mx-l1-products > div > h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .cards.mx-products h3 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+/* Help links as stone boxes (legacy mx-boxes variant, kept for safety) */
+body.mx .section.mx-l1-help .cards.mx-boxes .mx-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-help .cards.mx-boxes .mx-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Centro de Ayuda — prod "Preguntas frecuentes" question list + lighthouse illo */
+body.mx .section.mx-l1-help .columns.mx-help > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help h2 {
+  margin: 0 0 8px;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  color: #333;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help p {
+  margin: 0 0 8px;
+  font-family: var(--mx-bold);
+  font-size: 18px;
+  color: #333;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help ul li {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px;
+  font-family: var(--mx-regular);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--mx-red);
+  text-decoration: none;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help ul li a::after {
+  content: "\203a";
+  flex: 0 0 auto;
+  font-size: 22px;
+  line-height: 1;
+  color: #333;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help ul li a:hover {
+  text-decoration: underline;
+}
+
+body.mx .section.mx-l1-help .columns.mx-help img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (width >= 768px) {
+  body.mx .section.mx-l1-help .columns.mx-help > div {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    padding: 40px 48px;
+  }
+}
+
+/* Seguros tail — "ya no se comercializan" collapsible + global legal footnote */
+body.mx main > .section.mx-l1-seguros-legacy {
+  max-width: 1170px;
+  margin-inline: auto;
+  padding: 24px 15px 0;
+}
+
+body.mx main > .section.mx-l1-legal {
+  max-width: min(1140px, calc(100% - 50px));
+  margin-inline: auto;
+  padding: 16px 0 24px;
+}
+
+body.mx main > .section.mx-l1-legal p {
+  margin: 0;
+  font-family: var(--mx-regular);
+  font-size: 12px;
+  line-height: 18px;
+  color: #666;
+}
+
+/* L1 FAQ accordion — open/closed + hover */
+body.mx .section.mx-l1-faq .accordion details,
+body.mx .section.mx-l1-faq .accordion summary {
+  font-family: Scotia, Helvetica, Arial, sans-serif;
+}
+
+body.mx .section.mx-l1-faq .accordion details {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+body.mx .section.mx-l1-faq .accordion summary {
+  cursor: pointer;
+  padding: 16px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  list-style: none;
+  transition: color 0.15s ease;
+}
+
+body.mx .section.mx-l1-faq .accordion summary::-webkit-details-marker { display: none; }
+
+body.mx .section.mx-l1-faq .accordion summary:hover,
+body.mx .section.mx-l1-faq .accordion details[open] > summary {
+  color: #ec111a;
+}
+
+body.mx .section.mx-l1-faq .accordion details[open] > div,
+body.mx .section.mx-l1-faq .accordion details[open] > *:not(summary) {
+  padding: 0 8px 16px;
+  color: #333;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+
+/* ---------- MX L1: ribbon / anchor nav (créditos, seguros, cuentas tabs) ----------
+   Matches the homepage `tabs mx` tab bar exactly: transparent, centred, 16px, 700 active,
+   a 5px red rule under the active tab and a 1px grey baseline, so every L1 ribbon reads like
+   the homepage tabs. */
+.cards.mx-ribbon {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.cards.mx-ribbon .mx-ribbon-list,
+.cards.mx-ribbon .mx-list {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1170px;
+  overflow: auto hidden;
+}
+
+.cards.mx-ribbon .mx-card {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #e2e8ee;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.cards.mx-ribbon .mx-card:hover { border-bottom: 2px solid #4d4d4d; }
+
+.cards.mx-ribbon .mx-card:has(.mx-ribbon-link.is-active),
+.cards.mx-ribbon .mx-card:has(.mx-ribbon-link.is-active):hover {
+  border-bottom: 5px solid var(--mx-red-dark);
+}
+
+.cards.mx-ribbon .mx-ribbon-link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  padding: 8px 32px;
+  text-align: center;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--mx-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cards.mx-ribbon .mx-ribbon-link.is-active { font-weight: 700; }
+
+.cards.mx-ribbon .mx-ribbon-link:focus { outline: none; }
+
+.cards.mx-ribbon .mx-ribbon-link:focus-visible {
+  outline: 2px solid var(--mx-text);
+  outline-offset: -2px;
+}
+
+/* below 720px the strip scrolls horizontally like the homepage tabs */
+@media (width < 720px) {
+  .cards.mx-ribbon .mx-ribbon-list,
+  .cards.mx-ribbon .mx-list { justify-content: flex-start; }
+
+  .cards.mx-ribbon .mx-ribbon-link { padding: 8px 16px; }
+}
+
+/* ---------- MX L1: TDC colored tile picker (prod .tile: colored header + white body) ---------- */
+.cards.mx-tdc-picker .mx-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+  list-style: none;
+  max-width: 1251px; /* prod tiles 397px x3 + 30px gaps */
+  margin: 0 auto;
+  padding: 0;
+}
+
+.cards.mx-tdc-picker .mx-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+
+.cards.mx-tdc-picker .mx-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* colored header: card image (160px) + white centered title, like prod .pc--header */
+.cards.mx-tdc-picker .mx-tdc-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 20px 30px;
+  background: #016d7c;
+  color: #fff;
+}
+
+.cards.mx-tdc-picker .mx-tdc-header .mx-card-media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cards.mx-tdc-picker .mx-tdc-header .mx-card-media img {
+  height: 195px; /* prod tile ~614 tall vs 555 local — taller card art */
+  width: auto;
+  object-fit: contain;
+}
+
+.cards.mx-tdc-picker .mx-tdc-title {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.cards.mx-tdc-picker .mx-tdc-title h2,
+.cards.mx-tdc-picker .mx-tdc-title h3,
+.cards.mx-tdc-picker .mx-tdc-title h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  font-family: var(--mx-sans);
+}
+
+/* white body: pill tag straddling the header edge, green bullets */
+.cards.mx-tdc-picker .mx-card-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: 24px 20px 20px;
+}
+
+.cards.mx-tdc-picker .mx-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* pill tag — centered, green, white text, overlapping the header/body boundary */
+.cards.mx-tdc-picker .mx-tdc-tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cards.mx-tdc-picker .mx-tdc-tag a {
+  display: inline-block;
+  padding: 5.6px 11.2px;
+  border-radius: 999px;
+  background: #b2d8b6;
+  border: 1px solid #b2d8b6;
+  color: #fff;
+  font-size: 11.2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+}
+
+.cards.mx-tdc-picker .mx-tdc-list {
+  margin: 8px 0 16px;
+  padding-left: 0;
+  text-align: left;
+  list-style: none;
+  flex: 1;
+}
+
+.cards.mx-tdc-picker .mx-tdc-list li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 24px;
+  font-family: var(--mx-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  color: #333;
+}
+
+.cards.mx-tdc-picker .mx-tdc-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 14px;
+  height: 10px;
+  background: url('../icons/mx-checkmark.svg') left top / 14px 10px no-repeat;
+}
+
+/* footer CTA — full-width red button like prod .pc--footer */
+.cards.mx-tdc-picker .mx-card-text .button-wrapper {
+  margin: auto 0 0;
+}
+
+.cards.mx-tdc-picker .mx-card-text a.button:any-link {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 12px 8px;
+  background: var(--mx-red-dark, #ed0722);
+  color: #fff;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+}
+
+.cards.mx-tdc-picker .mx-card-text a.button:any-link:hover {
+  background: #c5061c;
+  color: #fff;
+}
+
+@media (width <= 1023px) {
+  .cards.mx-tdc-picker .mx-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (width <= 767px) {
+  .cards.mx-tdc-picker .mx-list { grid-template-columns: 1fr; }
+}
+
+/* ---------- MX L1: ScotiaRewards calculator ---------- */
+.cards.mx-rewards-calculator {
+  background: #fff;
+  color: #333;
+  border-radius: 8px;
+  padding: 32px 28px;
+}
+
+/* intro copy relocated from the band into the white card (prod .calculadora lead) */
+.cards.mx-rewards-calculator .mx-rewards-intro {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-intro b,
+.cards.mx-rewards-calculator .mx-rewards-intro strong {
+  font-family: var(--mx-bold);
+  font-weight: 700;
+}
+
+/* Rate options stay in DOM for UE item editing / data-rate; hide visually always
+   (author edits via UE outline, not the clipped list). */
+.cards.mx-rewards-calculator > .mx-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-form {
+  max-width: none;
+  margin: 0;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Scotia, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-monto-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-currency {
+  font-size: 25px;
+  color: #333;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-input,
+.cards.mx-rewards-calculator .mx-rewards-select,
+.cards.mx-rewards-calculator .mx-rewards-output {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: Scotia, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  background: #fff;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-actions {
+  margin: 0 0 24px;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-calc {
+  width: 100%;
+  border: 1px solid #ec111a;
+  border-radius: 50px;
+  padding: 18px 30px;
+  background: #fff !important;
+  color: #ec111a !important;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-calc:hover {
+  background: #ec111a !important;
+  color: #fff !important;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-result {
+  text-align: center;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-result label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.cards.mx-rewards-calculator .mx-rewards-output {
+  text-align: center;
+  font-weight: 600;
+  color: #ec111a;
+  font-size: 28px;
+  border: 0;
+  background: transparent;
+}
+
+@media (width <= 767px) {
+  .cards.mx-rewards-calculator .mx-rewards-fields { grid-template-columns: 1fr; }
+}
+
+/* L1 product cards — equal height + red arrow polish */
+body.mx .section.mx-l1-products .cards .mx-card-body {
+  background: transparent !important;
+}
+
+body.mx .section.mx-l1-products .mx-card-text a.button.primary::after,
+body.mx .section.mx-l1-products .mx-card-text .button-wrapper a.button::after {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  background: url('../icons/mx-arrow-right.svg') center / contain no-repeat;
+  vertical-align: middle;
+}
+
+body.mx main > .section.mx-l1-ribbon {
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-tdc {
+  padding: 48px 0;
+}
+
+body.mx main > .section.mx-l1-tdc > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* TDC picker intro: centered heading (serif sub-line) + centered lead copy like prod .centrado */
+body.mx main > .section.mx-l1-tdc > div > h2 {
+  text-align: center;
+  font-family: var(--mx-headline);
+  font-size: 36px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+body.mx main > .section.mx-l1-tdc > div > h2 em {
+  font-family: var(--mx-serif);
+  font-style: normal;
+}
+
+body.mx main > .section.mx-l1-tdc > div > p {
+  max-width: 900px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--mx-text);
+}
+
+/* ScotiaRewards — prod dark charcoal band: feature copy (left) + white calculator card (right).
+   EDS renders the section's children as .default-content-wrapper + .cards-wrapper, so the band
+   itself is the 2-column grid (horizontal padding builds the 1280 container). */
+body.mx main > .section.mx-l1-rewards {
+  padding: 56px max(25px, calc((100% - 1280px) / 2));
+  background: var(--mx-charcoal);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 400px);
+  gap: 56px;
+  align-items: center;
+}
+
+body.mx main > .section.mx-l1-rewards > .default-content-wrapper,
+body.mx main > .section.mx-l1-rewards > .cards-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-rewards .default-content-wrapper h2 {
+  font-family: var(--mx-headline);
+  font-size: 44px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-rewards .default-content-wrapper h2 em {
+  font-family: var(--mx-serif);
+  font-style: normal;
+}
+
+body.mx main > .section.mx-l1-rewards .default-content-wrapper h3 {
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-rewards .default-content-wrapper p {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-rewards .default-content-wrapper a.button:any-link {
+  margin-top: 8px;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-rewards {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 25px;
+  }
+
+  body.mx main > .section.mx-l1-rewards .default-content-wrapper h2 { font-size: 36px; }
+}
+
+/* Hero L1 — Scotia Serif on em (prod renders the sub-line in the Scotia Serif face) */
+body.mx .section.mx-l1 .cards.mx-hero h2 em {
+  font-family: var(--mx-serif);
+  font-style: normal;
+  font-weight: 400;
+}
+
+
+/* ---------- MX L1 (tarjetas): prod full-width cross-sell band sequence ---------- */
+
+/* mx-feature wraps media+body in .mx-card-inner; flatten it so the card flexes as a row */
+body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card-inner,
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card-inner,
+body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card-inner {
+  display: contents;
+}
+
+/* MSI teal strip: icon + heading/subcopy + "Términos y condiciones" link on the right */
+body.mx main > .section.mx-l1-msi {
+  padding: 0 max(25px, calc((100% - 1280px) / 2));
+  margin: 8px 0 24px;
+}
+
+body.mx main > .section.mx-l1-msi > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card {
+  position: relative;
+  min-height: 132px; /* prod folleto strip height */
+  align-items: center;
+  gap: 20px;
+  border-radius: 8px;
+  background: #016d7c;
+  color: #fff;
+  padding: 18px 220px 18px 28px;
+}
+
+body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card-media {
+  flex: 0 0 44px;
+  width: 44px;
+}
+
+body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card-media img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card-body {
+  flex: 1;
+  padding: 0;
+  background: none;
+}
+
+body.mx main > .section.mx-l1-msi h3 {
+  font-family: var(--mx-headline);
+  font-size: 18px;
+  line-height: 1.25;
+  color: #fff;
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-msi p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #fff;
+  margin: 4px 0 0;
+}
+
+body.mx main > .section.mx-l1-msi .mx-card-text .mx-link {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-msi .mx-card-text .mx-link a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.mx main > .section.mx-l1-msi .mx-card-text .mx-link a:hover { text-decoration: underline; }
+
+/* Cross-sell split banners: white copy side + photo/illustration side (prod .card--banner) */
+body.mx main > .section.mx-l1-xsell {
+  padding: 0 max(25px, calc((100% - 1280px) / 2));
+  margin: 0 0 24px;
+}
+
+body.mx main > .section.mx-l1-xsell > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 898px; /* prod .card--banner width */
+  margin: 0 auto;
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card {
+  height: 307px; /* prod card--banner height */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card.mx-right {
+  flex-direction: row-reverse;
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card-media {
+  flex: 0 0 50%; /* prod image panel ~448 of 898 */
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* illustration (SVG) variants sit on a lavender panel, contained with padding */
+body.mx main > .section.mx-l1-xsell .mx-card-media:has(img[src$=".svg"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #aea9d2;
+}
+
+body.mx main > .section.mx-l1-xsell .mx-card-media:has(img[src$=".svg"]) img {
+  width: auto;
+  max-width: 70%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 36px;
+  background: #fff;
+  color: #333;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-xsell h3 {
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  line-height: 1.2;
+  color: #333;
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-xsell p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  margin: 0;
+}
+
+/* Consejos y herramientas / Servicios link columns (prod .card--feature) */
+body.mx main > .section.mx-l1-linkcols {
+  padding: 24px max(25px, calc((100% - 1280px) / 2)) 40px;
+}
+
+body.mx main > .section.mx-l1-linkcols > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-linkcols .columns.mx-linkcols > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+body.mx main > .section.mx-l1-linkcols h3 {
+  font-family: var(--mx-headline);
+  font-size: 20px;
+  line-height: 1.2;
+  color: #333;
+  margin: 0 0 16px;
+}
+
+body.mx main > .section.mx-l1-linkcols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-linkcols li { margin-bottom: 12px; }
+
+body.mx main > .section.mx-l1-linkcols a {
+  color: var(--mx-red);
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+body.mx main > .section.mx-l1-linkcols a:hover { text-decoration: underline; }
+
+/* Full-bleed promo bands: photo (left) + colored panel (right) + white pill (prod band-banner) */
+body.mx main > .section.mx-l1-band {
+  padding: 0;
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-band > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card {
+  height: 358px; /* prod band-banner (redColor) height */
+  border-radius: 0;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-band-oxblood .cards.mx-feature .mx-card {
+  height: 441px; /* prod "Más libertad" band height */
+}
+
+body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card-media {
+  flex: 0 0 45%;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding: 48px clamp(40px, 6%, 96px);
+  background: none;
+}
+
+body.mx main > .section.mx-l1-band h3 {
+  font-family: var(--mx-headline);
+  font-size: 32px;
+  line-height: 1.15;
+  color: #fff;
+  margin: 0;
+  max-width: 560px; /* prod text column ~640 incl. padding */
+}
+
+body.mx main > .section.mx-l1-band p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #fff;
+  margin: 0;
+  max-width: 460px;
+}
+
+body.mx main > .section.mx-l1-band a.button:any-link {
+  align-self: flex-start;
+  border: 1px solid transparent;
+  background: #fff;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-band a.button:hover,
+body.mx main > .section.mx-l1-band a.button:focus-visible {
+  background: #1d1d1d;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-band-oxblood .cards.mx-feature .mx-card { background: var(--mx-oxblood); }
+body.mx main > .section.mx-l1-band-red .cards.mx-feature .mx-card { background: var(--mx-red); }
+
+@media (width <= 768px) {
+  body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card,
+  body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card.mx-right,
+  body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  body.mx main > .section.mx-l1-xsell .cards.mx-feature .mx-card-media,
+  body.mx main > .section.mx-l1-band .cards.mx-feature .mx-card-media {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+
+  body.mx main > .section.mx-l1-msi .cards.mx-feature .mx-card { padding: 18px 20px 56px; }
+
+  body.mx main > .section.mx-l1-msi .mx-card-text .mx-link {
+    position: static;
+    margin-top: 8px;
+    transform: none;
+  }
+
+  body.mx main > .section.mx-l1-linkcols .columns.mx-linkcols > div {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  body.mx main > .section.mx-l1-band h3 { font-size: 26px; }
+}
+
+/* ---------- MX L1: ScotiaRewards illustration marquee ---------- */
+body.mx main > .section.mx-l1-marquee {
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-marquee > div {
+  max-width: none;
+  padding: 0;
+}
+
+.cards.mx-marquee {
+  margin: 0;
+  padding: 0;
+}
+
+.cards.mx-marquee > .mx-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.cards.mx-marquee .mx-marquee-carousel {
+  --mx-marquee-height: 120px;
+  --mx-marquee-duration: 95s;
+
+  position: relative;
+  width: 100%;
+  height: var(--mx-marquee-height);
+  overflow: hidden;
+  background-color: #211017;
+}
+
+.cards.mx-marquee .mx-marquee-track {
+  display: flex;
+  flex-flow: row nowrap;
+  width: max-content;
+  height: 100%;
+  animation: mx-marquee-loop var(--mx-marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+.cards.mx-marquee .mx-marquee-image {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes mx-marquee-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (width >= 1600px) {
+  .cards.mx-marquee .mx-marquee-carousel { --mx-marquee-height: 130px; }
+}
+
+@media (width <= 1024px) and (width >= 768px) {
+  .cards.mx-marquee .mx-marquee-carousel {
+    --mx-marquee-height: 110px;
+    --mx-marquee-duration: 92s;
+  }
+}
+
+@media (width <= 767px) {
+  .cards.mx-marquee .mx-marquee-carousel {
+    --mx-marquee-height: 90px;
+    --mx-marquee-duration: 98s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards.mx-marquee .mx-marquee-track { animation-play-state: paused; }
+}
+
+/* Tasas / secondary bands */
+body.mx main > .section.mx-l1-tasas,
+body.mx main > .section.mx-l1-bands {
+  padding: 40px 0;
+}
+
+body.mx main > .section.mx-l1-tasas > div {
+  max-width: 1170px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+body.mx main > .section.mx-l1-bands > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* TDC secondary bands — prod mixes full-width promo banners with a compact
+   middle grid (trio of cards) + a 2-up Consejos/Servicios box row, instead of
+   the tall full-width stack mx-boxes produces by default. */
+@media (width >= 768px) {
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    margin: 0;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card {
+    grid-column: span 6;
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card.mx-n2,
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card.mx-n3,
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card.mx-n4 {
+    grid-column: span 2;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card.mx-n5,
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card.mx-n6 {
+    grid-column: span 3;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card-body {
+    height: 100%;
+  }
+}
+
+body.mx main > .section.mx-l1-tasas h2 {
+  font-family: var(--mx-headline);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+body.mx main > .section.mx-l1-anchor-tdc h2,
+body.mx main > .section.mx-l1-anchor-crediauto h2,
+body.mx main > .section.mx-l1-anchor-hipotecarios h2,
+body.mx main > .section.mx-l1-anchor-prestamos h2 {
+  font-family: var(--mx-headline);
+  font-size: 28px;
+  margin: 0 0 24px;
+  scroll-margin-top: 80px;
+}
+
+
+/* Legacy L1 title (no photo hero) — matches prod centered H1 band */
+body.mx main > .section.mx-l1-title {
+  padding: 32px 15px 16px;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-title > div {
+  max-width: 1170px;
+  margin-inline: auto;
+}
+
+body.mx main > .section.mx-l1-title h1 {
+  margin: 0;
+  padding-top: 30px;
+  box-sizing: border-box;
+  min-height: 101px;
+  font-family: var(--mx-headline);
+  font-size: 46px;
+  line-height: 50.6px;
+  font-weight: 400;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-title .mx-l1-subtitle {
+  margin: 16px 0 0;
+  font-family: var(--mx-regular);
+  font-size: 18px;
+  line-height: 28px;
+  color: #333;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-title {
+    padding: 40px 15px 24px;
+  }
+
+  body.mx main > .section.mx-l1-title h1 {
+    font-size: 32px;
+    line-height: 40px;
+    margin-top: 0;
+    min-height: 152px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.mx main > .section.mx-l1-title-sm h1 {
+    font-size: 28px;
+    line-height: 34px;
+    min-height: 79px;
+  }
+}
+
+/* L1 photo heroes: no red strip (prod hero-banner has none) */
+body.mx main > .section.mx-l1.mx-hero .cards.mx-hero .mx-card {
+  border-bottom: 0;
+}
+
+/* Cuentas/TDC hero-banner: solid tone left + photo contain/right (prod bg-size:contain; bg-pos:~821px) */
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky,
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal {
+  border-bottom: 0;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media img,
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* Cuentas sky banner — dark copy on sky panel */
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky {
+  background: #ade0ee;
+  min-height: 445px;
+  height: 445px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text {
+  color: #333;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky h2 {
+  padding-bottom: 10px;
+  color: #333;
+  font-size: 46px;
+  line-height: 52px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky h2 em,
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky h2 i {
+  font-family: 'Scotia Headline', 'Scotia Serif', Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  display: inline;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-intro {
+  padding-bottom: 0;
+  color: #333;
+  font-family: var(--mx-sans);
+  font-size: 18px;
+  line-height: 27px;
+}
+
+/* Cuentas sky hero = prod .hero-banner.sky (≥600px): copy column 52% of the 1280 container with
+   130px/25px padding (H1 at y+130), photo as `contain` anchored at 57vw (74vw on tablet) */
+@media (width >= 600px) {
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media img {
+    object-position: 57vw center;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-body {
+    display: block;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text {
+    box-sizing: border-box;
+    width: calc(52% + 50px);
+    max-width: none;
+    padding: 130px 25px;
+  }
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text > p:has(img) {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* prod: 20px icon, 5px margin + the space before the link */
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text > p:has(img) img {
+  width: 20px;
+  height: auto;
+  margin: 0 9px 0 0;
+  vertical-align: -4px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text > p:has(img) a {
+  color: #333;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (600px <= width <= 1023px) {
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media img {
+    object-position: 74vw center;
+  }
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-hero-tyc {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-hero-tyc img {
+  width: 20px;
+  height: auto;
+  margin: 0 5px -5px 0;
+  vertical-align: baseline;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-hero-tyc a {
+  color: #333;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* TDC charcoal banner — white copy + white pill CTA */
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal {
+  background: #1e1117;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal .mx-card-text {
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal a.button:any-link {
+  background: #fff;
+  color: #333;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  padding: 18px 30px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal a.button:hover,
+body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-charcoal a.button:focus-visible {
+  background: #1d1d1d;
+  color: #fff;
+}
+
+/* TDC hero ~490px desktop */
+body.mx main > .section.mx-l1.mx-hero:has(+ .section.mx-l1-tdc) .cards.mx-hero .mx-card,
+body.mx main > .section.mx-l1:has(.cards.mx-hero) + .section.mx-l1-tdc {
+  /* marker only */
+}
+
+/* When page contains TDC picker, hero targets 490 */
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero .mx-card {
+  min-height: 490px;
+  height: 490px;
+}
+
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero .mx-card-body {
+  padding: 72px 15px 60px;
+}
+
+/* Seguros banner ~397 */
+body.mx:has(.section.mx-l1-faq):not(:has(.cards.mx-tdc-picker), :has(.mx-l1-keys)) main > .section.mx-l1 .cards.mx-hero .mx-card {
+  min-height: 397px;
+  height: 397px;
+}
+
+body.mx main > .section.mx-l1-ribbon {
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+/* Rewards calc — stretch form area toward prod ~550 */
+body.mx main > .section.mx-l1-rewards {
+  padding: 32px 15px 40px;
+  min-height: 550px;
+  box-sizing: border-box;
+}
+
+.cards.mx-rewards-calculator {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card,
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero .mx-card,
+  body.mx:has(.section.mx-l1-faq):not(:has(.cards.mx-tdc-picker), :has(.mx-l1-keys)) main > .section.mx-l1 .cards.mx-hero .mx-card {
+    min-height: 0;
+    height: auto;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card-media img {
+    min-height: 220px;
+    height: auto;
+    aspect-ratio: 390 / 280;
+  }
+}
+
+
+body.mx main > .section.mx-l1-title-sm {
+  padding: 24px 15px 16px;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-title-sm > div {
+  max-width: 1170px;
+  margin-inline: auto;
+}
+
+body.mx main > .section.mx-l1-title-sm h1 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 400;
+  color: #333;
+}
+
+
+/* Feature cards (inversiones): match prod .card--feature row height */
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card-body {
+  padding: 28px 24px 32px;
+}
+
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card-body {
+  padding: 20px 20px 24px;
+}
+
+body.mx .section.mx-l1-products .cards.mx-feature h3 {
+  font-size: 20px;
+  line-height: 26px;
+  margin-bottom: 10px;
+}
+
+body.mx .section.mx-l1-products .cards.mx-feature li {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (width <= 767px) {
+  body.mx:has(.mx-l1-keys) main > .section.mx-l1 .cards.mx-hero .mx-card {
+    min-height: 664px;
+    height: 664px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero .mx-card {
+    min-height: 601px;
+    height: 601px;
+  }
+
+  body.mx:has(.section.mx-l1-faq):not(:has(.cards.mx-tdc-picker), :has(.mx-l1-keys)) main > .section.mx-l1 .cards.mx-hero .mx-card {
+    min-height: 480px;
+    height: 480px;
+  }
+
+  body.mx main > .section.mx-l1-rewards {
+    min-height: 628px;
+  }
+
+  .cards.mx-ribbon .mx-list {
+    height: auto;
+    min-height: 0;
+    flex-wrap: wrap;
+  }
+
+  .cards.mx-ribbon {
+    min-height: 0;
+  }
+
+  .cards.mx-ribbon .mx-list {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 124px;
+    max-height: 124px;
+    overflow: hidden;
+  }
+
+  .cards.mx-ribbon .mx-card,
+  .cards.mx-ribbon .mx-ribbon-link {
+    height: auto;
+    min-height: 31px;
+    line-height: 1.2;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* servicios mobile card ~295 */
+@media (width <= 767px) {
+  body.mx .section.mx-l1-products .cards.mx-tiles .mx-card {
+    min-height: 299px; /* Δ+4 vs prior → hit prod 295±3 after equalize */
+  }
+}
+
+/* Title variants for legacy L1 (prod-measured) */
+body.mx main > .section.mx-l1-title-inv,
+body.mx main > .section.mx-l1-title-svc {
+  padding: 24px 15px 16px;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-title-inv > div,
+body.mx main > .section.mx-l1-title-svc > div {
+  max-width: 1170px;
+  margin-inline: auto;
+}
+
+body.mx main > .section.mx-l1-title-inv h1 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 400;
+  color: #333;
+  min-height: 40px;
+}
+
+body.mx main > .section.mx-l1-title-svc h1 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 400;
+  color: #333;
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prod centres a 20px tagline under the H1 (inversiones / servicios heroes) */
+body.mx main > .section.mx-l1-title-inv .mx-l1-subtitle,
+body.mx main > .section.mx-l1-title-svc .mx-l1-subtitle,
+body.mx main > .section.mx-l1-title-sm .mx-l1-subtitle {
+  margin: 16px 0 24px;
+  font-family: var(--mx-regular);
+  font-size: 20px;
+  line-height: 28px;
+  color: #333;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-title-inv h1 {
+    font-size: 28px;
+    line-height: 34px;
+    min-height: 79px;
+  }
+
+  body.mx main > .section.mx-l1-title-svc h1 {
+    font-size: 32px;
+    line-height: 40px;
+    min-height: 152px;
+  }
+}
+
+/* Inversiones feature cards — match prod .card--feature sameHeight */
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card {
+  min-height: 364px;
+}
+
+
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-products .cards.mx-feature .mx-card {
+    min-height: 426px;
+  }
+}
+
+/* Servicios mobile card */
+@media (width <= 767px) {
+  body.mx .section.mx-l1-products .cards.mx-tiles .mx-card {
+    min-height: 295px !important;
+  }
+}
+
+/* Hard lock remaining L1 landmarks (prod-measured) */
+body.mx .section.mx-l1-products .cards.mx-feature .mx-card {
+  height: 364px !important;
+  min-height: 364px !important;
+  max-height: 364px !important;
+  box-sizing: border-box;
+}
+
+@media (width >= 768px) and (width <= 1023px) {
+  body.mx .section.mx-l1-products .cards.mx-feature .mx-card {
+    height: 366px !important;
+    min-height: 366px !important;
+    max-height: 366px !important;
+  }
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-products .cards.mx-feature .mx-card {
+    height: 426px !important;
+    min-height: 426px !important;
+    max-height: 426px !important;
+  }
+
+  body.mx .section.mx-l1-products .cards.mx-tiles .mx-card {
+    height: 295px !important;
+    min-height: 295px !important;
+    max-height: 295px !important;
+  }
+}
+
+/* ========== L1 visual parity pass (section crops) ========== */
+
+/* Seguros hero: red split banner (text | photo) like .scotia-bannerNew */
+body.mx main > .section.mx-hero-split {
+  background: #ec111a;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card {
+  background: #ec111a;
+  border-bottom: 0;
+  min-height: 397px;
+  height: 397px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-media,
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-media picture {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  min-height: 0;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-body {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin: 0;
+  padding: 0 40px 0 49px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-text {
+  color: #fff;
+  padding: 0;
+  text-align: left;
+  max-width: 595px;
+  width: 100%;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero h2 {
+  font-size: 38.4px;
+  line-height: 42px;
+  padding-bottom: 12px;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero h2 sup {
+  font-size: 14px;
+  line-height: 1;
+  vertical-align: super;
+}
+
+body.mx main > .section.mx-hero-split .cards.mx-hero .mx-intro {
+  font-size: 25.6px;
+  line-height: 32px;
+  padding-bottom: 0;
+}
+
+@media (width <= 991px) {
+  body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-media {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 220px;
+  }
+
+  body.mx main > .section.mx-hero-split .cards.mx-hero .mx-card-body {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 32px 20px;
+  }
+}
+
+/* Seguros tab panels — only active category visible (prod .tabs-h) */
+body.mx main > .section.mx-tab-panel {
+  display: none;
+}
+
+body.mx main > .section.mx-tab-panel.mx-tab-active {
+  display: block;
+}
+
+body.mx .mx-tab-anchor {
+  margin: 0;
+  padding: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* L1 tabbed ribbons (seguros + cuentas) — match prod ul.tabs-h */
+body.mx main > .section.mx-l1-seguros-tabs,
+body.mx main > .section.mx-l1-cuentas-tabs {
+  padding: 0 0 24px;
+  background: #fff;
+}
+
+/* prod wraps the cuentas tabs + active pane + PyME note in one #f5f6fc container--color
+   (40px top padding, 45px under the tab bar, 36px under the card, ~41px under the note) */
+body.mx main > .section.mx-l1-cuentas-tabs,
+body.mx main > .section.mx-l1-cuentas-account,
+body.mx main > .section.mx-l1-cuentas-note {
+  background: #f5f6fc;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs {
+  margin: 0;
+  padding: 40px 0 45px;
+}
+
+/* Cuentas tabs heading + subtitle (prod: centred H2 24px + 16px subtitle) */
+body.mx main > .section.mx-l1-cuentas-tabs .default-content-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .default-content-wrapper h2 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 26.4px;
+  text-align: center;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .default-content-wrapper p {
+  margin: 0 0 64px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #333;
+}
+
+/* Cuentas PyME footer note under the tabs */
+body.mx main > .section.mx-l1-cuentas-note {
+  padding: 0 0 49px;
+}
+
+body.mx main > .section.mx-l1-cuentas-note .default-content-wrapper {
+  max-width: calc(100% - 50px);
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-note p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #333;
+}
+
+/* prod .link--important: blue #007eab, semibold, dotted underline (border, not text-decoration) */
+body.mx main > .section.mx-l1-cuentas-note p a {
+  color: #007eab;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted #007eab;
+}
+
+/* Productos y servicios subtitle (prod centred "Aprovéchalos al ser nuestro cliente") */
+body.mx main > .section.mx-l1-cuentas-features .default-content-wrapper {
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-cuentas-features .default-content-wrapper h2 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 26.4px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-features .default-content-wrapper p {
+  margin: 0 0 64px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #333;
+}
+
+/* IPAB / Inverlat legal fine print (prod hides these in the hero T&C modal) */
+body.mx main > .section.mx-l1-cuentas-legal {
+  padding: 8px 0 40px;
+}
+
+body.mx main > .section.mx-l1-cuentas-legal .default-content-wrapper {
+  max-width: min(1280px, calc(100% - 50px));
+  margin: 0 auto;
+}
+
+body.mx main > .section.mx-l1-cuentas-legal p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #777;
+}
+
+/* "Cuentas que ya no se comercializan" — prod .faq__list card (1280, #e2e8ee hairline,
+   6px radius, soft shadow): 70px header = 35px icon + bold 18px label, collapsed by default;
+   when open: intro + grid of 5 legacy account cards (36px 24px inset) */
+body.mx main > .section.mx-l1-cuentas-legacy {
+  box-sizing: border-box;
+  max-width: min(1280px, calc(100% - 50px));
+  margin: 64px auto;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e2e8ee;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(0 40 80 / 7%);
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper {
+  position: relative;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--mx-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 27px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy:not(.mx-collapsed) .default-content-wrapper h2 {
+  border-bottom: 1px solid #949494;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper p.mx-legacy-ico {
+  position: absolute;
+  left: 26px;
+  top: 17px;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper p.mx-legacy-ico img {
+  width: 35px;
+  height: 35px;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper p:not(.mx-legacy-ico) {
+  margin: 0;
+  padding: 36px 24px 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy > .cards-wrapper {
+  padding: 0 24px 36px;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 24px !important;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--mx-headline);
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e1117;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-text ul {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-text ul li {
+  position: relative;
+  margin-bottom: 8px;
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-text ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 14px;
+  height: 10px;
+  background: url('../icons/mx-checkmark.svg') left top / 14px 10px no-repeat;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-cta,
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child {
+  text-align: left;
+  line-height: normal;
+  padding-top: 4px;
+}
+
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-cta a,
+body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button) {
+  width: auto;
+  height: auto;
+  background: none;
+  text-indent: 0;
+  overflow: visible;
+  color: var(--mx-red-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-cuentas-legacy .cards.mx-products .mx-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon {
+  background: transparent;
+  border-bottom: 0;
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-ribbon-list,
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-list,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-list,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0;
+  list-style: none;
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-card,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-ribbon-link,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link {
+  display: block;
+  min-height: 40px;
+  height: auto;
+  line-height: 24px;
+  padding: 8px 32px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333 !important;
+  text-align: center;
+  border-bottom: 1px solid #e2e8ee;
+  box-sizing: border-box;
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-ribbon-link:hover,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link:hover {
+  color: #333 !important;
+  border-bottom: 2px solid #4d4d4d;
+  font-weight: 400;
+}
+
+body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-ribbon-link.is-active,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link.is-active {
+  color: #333 !important;
+  border-bottom: 5px solid var(--mx-red-dark);
+  font-weight: 700;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-card,
+  body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+    flex: 1 1 50%;
+  }
+
+  body.mx main > .section.mx-l1-seguros-tabs .cards.mx-ribbon .mx-ribbon-link,
+  body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link {
+    width: 100%;
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}
+
+/* Cuentas tab bar = prod ul.tabs-h: 7 content-width tabs centred on ONE row (padding 8/32,
+   2-line labels, 69px tall), each with its own 1px #e2e8ee baseline; the active tab carries
+   a 5px red rule spanning just that tab (~116px for "Cuenta Scotia"). */
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-list,
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-list {
+  max-width: 1280px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  border-bottom: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+  flex: 0 0 auto;
+  max-width: none;
+  display: flex;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link {
+  display: block;
+  width: auto;
+  height: 69px;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 32px;
+  line-height: 24px;
+  white-space: nowrap;
+  text-align: center;
+  border-bottom: 1px solid #e2e8ee;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link:hover {
+  border-bottom: 2px solid #4d4d4d;
+}
+
+body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link.is-active {
+  border-bottom: 5px solid var(--mx-red-dark);
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-list,
+  body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-list {
+    flex-wrap: wrap;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+    flex: 1 1 33%;
+    max-width: 33%;
+  }
+}
+
+/* Créditos ribbon (hash nav) — match the homepage `tabs mx` tab bar exactly:
+   transparent bar, centred row, 16px label (700 when active), 1px #e2e8ee baseline,
+   2px #4d4d4d hover, 5px red active underline. Scoped so it never touches the seguros /
+   cuentas tabbed ribbons nor the homepage `tabs.mx` block. Mobile keeps prod's 2×2 grid. */
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) {
+  margin: 0;
+  padding: 0 0 24px;
+  background: #fff;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon {
+  min-height: 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-list,
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-list {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  max-width: 1170px;
+  min-height: 0;
+  height: auto;
+  margin: 32px auto 0;
+  padding: 0;
+  gap: 0;
+  list-style: none;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-card {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 8px 32px;
+  background: none;
+  color: var(--mx-text);
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  border-bottom: 1px solid #e2e8ee;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-link:hover {
+  color: var(--mx-text);
+  font-weight: 400;
+  border-bottom: 2px solid #4d4d4d;
+}
+
+body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-link.is-active {
+  color: var(--mx-text);
+  font-weight: 700;
+  border-bottom: 5px solid var(--mx-red-dark);
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-list,
+  body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-list {
+    flex-flow: row wrap;
+    max-height: none;
+    margin-top: 24px;
+    overflow: visible;
+  }
+
+  body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-card {
+    display: block;
+    flex: 1 1 50%;
+    max-width: 50%;
+  }
+
+  body.mx main > .section.mx-l1-ribbon:not(.mx-l1-seguros-tabs, .mx-l1-cuentas-tabs) .cards.mx-ribbon .mx-ribbon-link {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Cuentas: tabbed account combo (full-width feature) */
+body.mx main > .section.mx-l1-cuentas-account {
+  padding: 0 0 36px;
+}
+
+body.mx main > .section.mx-l1-cuentas-account > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* Prod .card--combo = white card, 8px red top filet, text left + image right, green bullets,
+   centred CTA. One card per tab panel, centred. */
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-list {
+  display: block;
+  margin: 0 auto;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-white-filet {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 405px;
+  height: auto !important;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid transparent;
+  border-top: 8px solid var(--mx-red-dark);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 11%);
+  overflow: hidden;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card:hover {
+  transform: none;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-inner {
+  display: contents;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media {
+  display: block !important;
+  order: 2;
+  flex: 0 0 45%;
+  max-width: 45%;
+  height: auto; /* override base .mx-products media 180px — stretch to card height (prod 575x396) */
+  align-self: stretch;
+  background: transparent;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media picture {
+  width: auto;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%; /* prod background: cover, 100% 50% */
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-body {
+  order: 1;
+  flex: 1;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products h3 {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 26.4px;
+  color: #333;
+}
+
+/* prod pane rhythm: intro +34px, "Te ofrece:" +10px, list +34px, centred pill CTA */
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > h3 + p {
+  margin-bottom: 34px;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p {
+  margin: 0 0 10px;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+/* prod tab-pane bullets = plain discs (ul.list: 20px indent, 16/24, 10px rhythm) */
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul {
+  margin: 0 0 34px;
+  padding: 0 0 0 20px;
+  list-style: disc outside;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul li {
+  margin-bottom: 10px;
+  padding-left: 0;
+  background: none;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  list-style: disc outside;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul li:last-child {
+  margin-bottom: 0;
+}
+
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul li::before {
+  content: none;
+}
+
+/* Cuentas: full-bleed teal "extranjero" band (prod .band-banner.green, 1440x271):
+   illustration anchored left, white heading/copy/pill on the right half. */
+body.mx main > .section.mx-l1-cuentas-bands {
+  padding: 0;
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-bands > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-list {
+  display: block;
+  margin: 0;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 271px;
+  height: auto !important;
+  margin: 0;
+  padding: 0;
+  background: #005547;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-inner {
+  display: contents;
+}
+
+/* prod: illustration is a CSS background `45% auto` at `0% 50%` (648px wide at 1440,
+   vertically centred and clipped by the 271px band) */
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 50%;
+  bottom: auto;
+  width: 45%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  display: block;
+  background: transparent;
+  overflow: visible;
+  transform: translateY(-50%);
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media picture {
+  display: block;
+  height: auto;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* prod copy column = right half of the 1280 container (x=720, 640 wide, 56px v-padding) */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body {
+  position: relative;
+  z-index: 1;
+  flex: none; /* base .mx-feature body is flex: 1 — keep the 1280px container */
+  width: min(1280px, calc(100% - 50px));
+  margin: 0 auto;
+  padding: 56px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  color: #fff;
+  background: transparent !important; /* override .mx-ocean .mx-card-body #016d7c so the teal + illustration show */
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body > * {
+  width: 50%;
+  max-width: 640px;
+  margin-left: auto;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: var(--mx-sans);
+  font-size: 32px;
+  line-height: 35.2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body p {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body p.button-wrapper {
+  margin-top: 27px;
+  line-height: 0;
+}
+
+body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body a {
+  display: inline-block;
+  margin: 0;
+  padding: 18px 30px;
+  background: #fff;
+  color: #333 !important;
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media {
+    position: relative;
+    left: 0;
+    max-width: 100%;
+    height: 160px;
+    justify-content: center;
+    padding-top: 24px;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media img {
+    height: 100%;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body > * {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature h3 {
+    font-size: 24px;
+  }
+}
+
+/* cuentas white split banners (prod card--combo nómina / Olvídate): photo + white content + bullets + red CTA */
+body.mx main > .section.mx-l1-cuentas-split {
+  padding: 64px max(25px, calc((100% - 1280px) / 2));
+}
+
+body.mx main > .section.mx-l1-cuentas-split > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-inner {
+  display: contents;
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 240px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 11%);
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card.mx-right {
+  flex-direction: row-reverse;
+}
+
+/* photo fills the card height set by the copy (prod background-size: cover) */
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-media {
+  position: relative;
+  flex: 0 0 45%;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 36px;
+  background: #fff;
+  color: #333;
+}
+
+/* prod card--combo copy: H2 24px title, intro +32px, H2 24px "Portabilidad de Nómina",
+   "Te ofrece:", disc list, centred red pill CTA */
+body.mx main > .section.mx-l1-cuentas-split h3,
+body.mx main > .section.mx-l1-cuentas-split h4 {
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 26.4px;
+  color: #333;
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-split h4 {
+  margin-bottom: 24px;
+}
+
+body.mx main > .section.mx-l1-cuentas-split p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  margin: 0 0 10px;
+}
+
+body.mx main > .section.mx-l1-cuentas-split h3 + p {
+  margin-bottom: 32px;
+}
+
+/* Olvídate (photo right): prod leaves &nbsp; spacer lines around the copy (+25 / +34) */
+body.mx main > .section.mx-l1-cuentas-split .mx-card.mx-right h3 + p {
+  margin: 25px 0 34px;
+}
+
+body.mx main > .section.mx-l1-cuentas-split ul {
+  margin: 0 0 34px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+body.mx main > .section.mx-l1-cuentas-split li {
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* prod a.link inside bullets: black semibold with a dotted underline */
+body.mx main > .section.mx-l1-cuentas-split li a,
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text li a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted #000;
+}
+
+body.mx main > .section.mx-l1-cuentas-split p.button-wrapper {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+body.mx main > .section.mx-l1-cuentas-split a.button:any-link {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 60px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  background: #ec111a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+@media (width <= 768px) {
+  body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card,
+  body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card.mx-right {
+    flex-direction: column;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-media {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-body {
+    padding: 28px 24px;
+  }
+}
+
+/* (legacy split-card band rules removed — the extranjero band is now a single
+   full-bleed teal band defined above in .mx-l1-cuentas-bands) */
+
+/* Cuentas promo banner + blog */
+body.mx main > .section.mx-l1-cuentas-promo {
+  padding: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-promo > div {
+  max-width: none; /* prod Singular band is full-bleed (photo 680 + beige 760) */
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card {
+  display: flex;
+  flex-direction: row;
+  height: 530px; /* prod band height */
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--mx-stone); /* prod Singular beige panel */
+  color: #333;
+}
+
+body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-inner {
+  display: contents;
+}
+
+/* photo on the LEFT (prod .sc-banner-img ~47%) */
+body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-media {
+  display: block !important;
+  flex: 0 0 47.2222%; /* prod 680 / 1440 */
+  max-width: 47.2222%;
+  order: 1;
+  overflow: hidden;
+}
+
+body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0; /* prod .sc-banner-img: cover, 0% 0% */
+}
+
+/* beige content panel on the RIGHT (prod .sc-banner-color: 40px padding, content centred):
+   wordmark logo, heading (+16, max 500px), copy (16px margins), dark pill */
+body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-body {
+  flex: 1;
+  order: 2;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  background: var(--mx-stone);
+}
+
+body.mx .section.mx-l1-cuentas-promo .mx-card-text h3 {
+  max-width: 510px; /* prod 500px; local serif runs ~1% wider, keep prod's 2-line wrap */
+  margin-top: 16px;
+  line-height: 39.6px;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-promo .mx-card-text > p:not(.mx-card-art, .button-wrapper) {
+  margin: 16px 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo .mx-card-text > p.button-wrapper {
+  margin: 0;
+  line-height: 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo .mx-card-art {
+  margin: 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo .mx-card-art img {
+  width: 212px; /* prod wordmark logo size */
+  height: auto;
+  max-width: 60%;
+}
+
+body.mx .section.mx-l1-cuentas-promo h3 {
+  font-family: var(--mx-headline);
+  font-size: 36px;
+  line-height: 1.15;
+  color: #333;
+  margin: 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo h3 em {
+  font-family: var(--mx-serif);
+  font-style: normal;
+}
+
+body.mx .section.mx-l1-cuentas-promo .mx-card-body p:not(.mx-card-art) {
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  margin: 0;
+}
+
+body.mx .section.mx-l1-cuentas-promo a.button:any-link {
+  align-self: flex-start;
+  margin: 0;
+  padding: 18px 30px;
+  border: 1px solid transparent;
+  background: #333; /* prod .pill.dark */
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+body.mx .section.mx-l1-cuentas-promo a.button:hover,
+body.mx .section.mx-l1-cuentas-promo a.button:focus-visible {
+  background: #000;
+  color: #fff;
+}
+
+body.mx main > .section.mx-l1-cuentas-blog {
+  padding: 64px 0 36px; /* prod cards carry margin-bottom 36px */
+}
+
+body.mx main > .section.mx-l1-cuentas-blog .default-content-wrapper h2 {
+  margin: 0 0 64px;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 26.4px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-blog > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* prod cardWrapper sameHeight + space-around: three 384px cards */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 384px));
+  justify-content: space-around;
+  gap: 36px 0;
+  margin: 0;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 11%);
+  overflow: hidden;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-media {
+  width: 100%;
+  height: 200px;
+}
+
+/* prod teaser photo: background-size cover, centred */
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-media img {
+  object-position: 50% 50%;
+}
+
+/* prod card--product body: 36px padding, 20/22 bold black title, black 16/24 teaser followed
+   by a <br><br> blank line; the "Leer artículo" footer is absolute, 16px above the inner bottom */
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-body {
+  display: block;
+  padding: 36px;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p.mx-card-cta {
+  position: absolute;
+  left: 36px;
+  bottom: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text h3 {
+  margin: 0 0 16px;
+  font-family: var(--mx-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #000;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p:not(.mx-card-cta, .button-wrapper) {
+  margin: 0;
+  padding-bottom: 24px; /* prod <br><br> blank line under the teaser */
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+/* Blog heading centred (prod) */
+body.mx main > .section.mx-l1-cuentas-blog .default-content-wrapper {
+  text-align: center;
+}
+
+/* Blog CTA = "Leer artículo ›" text link (not the mx-products arrow icon) */
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-cta,
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child {
+  text-align: left;
+  line-height: normal;
+  padding-top: 12px;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-cta a,
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button) {
+  width: auto;
+  height: auto;
+  background: none;
+  text-indent: 0;
+  overflow: visible;
+  color: #005a85;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+/* prod .card--product--ftr: 18px right padding carrying a 14px blue chevron icon */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-cta a {
+  position: relative;
+  display: inline-block;
+  padding: 0 18px 1px 0;
+}
+
+body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-cta a::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: url("../icons/mx-chevron-right-blue.svg") center / contain no-repeat;
+}
+
+/* Guía Familiar PDF link (prod: centred, red important link) */
+body.mx main > .section.mx-l1-cuentas-guia .default-content-wrapper {
+  max-width: min(1280px, calc(100% - 50px));
+  margin: 0 auto;
+}
+
+body.mx main > .section.mx-l1-cuentas-guia p {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-guia p a {
+  color: #007eab;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted #007eab;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-media {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    height: 240px;
+    order: -1;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-body {
+    padding: 32px 24px;
+  }
+
+  body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cuentas icon feature grid (prod card--feature ~361–481) in a container--color #f5f6fc band:
+   H2 72px from the top, 64px under the subtitle */
+body.mx main > .section.mx-l1-cuentas-features {
+  padding: 72px 0 76px;
+  background: #f5f6fc;
+}
+
+body.mx main > .section.mx-l1-cuentas-features > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* prod cardWrapper: three 410px cards centred, ~16px apart, 36px between rows */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 410px));
+  justify-content: center;
+  gap: 36px 15px;
+  margin: 0;
+}
+
+/* prod card--feature = flex column, justify-content: space-around, 24px padding + 1px border.
+   Flex items: icon paragraph (56px + 10px), H2, authored blank line, list / copy, [blank line],
+   CTA paragraph. Rows are stretched to the tallest card, the free space is spread around items. */
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 11%);
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-inner,
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-body,
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text {
+  display: contents;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-media {
+  flex: none;
+  min-height: 0 !important;
+  height: 56px;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent !important;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-media img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products h3 {
+  flex: none;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 26.4px;
+  color: #333;
+  margin: 0;
+}
+
+/* authored blank line (prod bare &nbsp;) — one 24px line, no margins */
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.mx-spacer {
+  flex: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* copy-only cards: prod p margin 0 0 10px */
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:not(.button-wrapper, .mx-spacer) {
+  flex: none;
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+/* prod card--feature bullets = plain discs */
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text ul {
+  flex: none;
+  text-align: left;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc outside;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text li {
+  margin-bottom: 10px;
+  padding-left: 0;
+  background: none;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  list-style: disc outside;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text li::before {
+  content: none;
+}
+
+/* prod "Productos y servicios" + account-pane CTA = red pill (#ec111a, radius 50, pad 10/60),
+   centered (override the mx-products arrow-icon CTA treatment) */
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-cta,
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.mx-link,
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-cta,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p.mx-link,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child {
+  margin: auto auto 10px;
+  padding-top: 0;
+  text-align: center;
+  line-height: normal;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-cta a,
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.mx-link a,
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button),
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-cta a,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p.mx-link a,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button) {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  padding: 10px 60px;
+  background: #ec111a;
+  color: #fff;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 24px;
+  text-indent: 0;
+  overflow: visible;
+  text-decoration: none;
+}
+
+body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-cta a:hover,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-cta a:hover {
+  background: #1d1d1d;
+  color: #fff;
+  transform: none;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.button-wrapper {
+  flex: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+/* prod quirks kept for parity: card 1 pill has .spacer-top-16; a CTA right after the copy
+   paragraph has an inline margin-top: 30px (cards 4–5) */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card:first-child .mx-card-text > p.button-wrapper a {
+  margin-top: 16px;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:not(.button-wrapper, .mx-spacer) + p.button-wrapper {
+  margin-top: 30px;
+}
+
+/* account pane: the pill follows the list directly (prod +34px, not pushed to the card bottom) */
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-cta,
+body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child {
+  margin: 0 0 10px;
+  padding-top: 0;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card,
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media,
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    order: -1 !important;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-list {
+    gap: 28px;
+  }
+
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card {
+    min-height: 0;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-bands .cards.mx-feature .mx-list {
+    gap: 36px;
+  }
+
+}
+
+/* Seguros: large photo articles — 2-up like prod .card-product-row */
+body.mx main > .section.mx-l1-seguros {
+  padding: 32px 0 48px;
+}
+
+body.mx main > .section.mx-l1-seguros > div {
+  max-width: min(1280px, calc(100% - 50px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 578px)); /* prod product cards 578px */
+  justify-content: space-between; /* prod ~126px column gap */
+  gap: 32px 30px;
+  margin: 0;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card {
+  flex: none;
+  margin: 0;
+  background: #fff;
+  color: #333;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: rgb(226 232 238) 0 2px 10px 0;
+  overflow: hidden;
+  height: auto;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: 0;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-media {
+  position: relative;
+  height: auto;
+  background: #f5f5f5;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 588 / 433;
+  border-radius: 8px 8px 0 0;
+  object-fit: cover;
+}
+
+/* Prod Auto panel ~1384 vs local — taller media + body + section padding */
+body.mx .section.mx-l1-seguros.mx-tab-active {
+  padding: 40px 0 56px;
+}
+
+body.mx .section.mx-l1-seguros.mx-tab-active .cards.mx-media .mx-list {
+  gap: 40px 30px;
+}
+
+body.mx .section.mx-l1-seguros.mx-tab-active .cards.mx-media .mx-card-media img {
+  aspect-ratio: 576 / 424; /* prod product image ratio */
+}
+
+body.mx .section.mx-l1-seguros.mx-tab-active .cards.mx-media .mx-card-body {
+  padding: 22px 0 20px;
+}
+
+body.mx .section.mx-l1-seguros.mx-tab-active .cards.mx-media .mx-card-text > p:not(.mx-card-cta, .mx-link, .button-wrapper) {
+  margin-bottom: 18px;
+}
+
+body.mx:has(.section.mx-hero-split) main > .section.mx-l1-faq {
+  padding: 56px 0 64px;
+}
+
+body.mx:has(.section.mx-hero-split) main > .section.mx-l1-combo {
+  padding: 36px 0 20px;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-body {
+  padding: 20px 24px 24px;
+  text-align: center;
+  background: transparent !important;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media h3 {
+  margin: 0 0 8px;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  color: #333;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-text > p:not(.mx-card-cta, .mx-link, .button-wrapper) {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+  text-align: left;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-cta,
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-text > p.mx-link {
+  margin: 0;
+  text-align: left;
+}
+
+/* Prod seguros CTA: purple “Ver más” text (not empty red arrow) */
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-cta.mx-text-cta a,
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-cta a {
+  width: auto;
+  height: auto;
+  text-indent: 0;
+  overflow: visible;
+  background: none;
+  color: #8230df;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-cta.mx-text-cta a::after,
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card-cta a::after {
+  content: none;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-seguros .cards.mx-media .mx-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Seguros combo promo — horizontal stone band (text | photo) like prod .card--combo */
+body.mx main > .section.mx-l1-combo {
+  padding: 24px 0 0;
+}
+
+body.mx main > .section.mx-l1-combo > div {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 80px;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-list {
+  margin: 0;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: #d8d6ca;
+  color: #333;
+  height: 290px !important;
+  min-height: 290px !important;
+  max-height: 290px !important;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-inner {
+  display: contents;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-media {
+  display: block !important;
+  order: 2;
+  flex: 0 0 575px;
+  max-width: 575px;
+  width: 575px;
+  height: 100%;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-body {
+  order: 1;
+  flex: 1 1 auto;
+  color: #333;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  background: #d8d6ca !important;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature h3 {
+  color: #333;
+  font-size: 24px;
+  line-height: 30px;
+  margin: 0 0 16px;
+  font-weight: 400;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-text > p:not(.button-wrapper) {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+body.mx .section.mx-l1-combo .cards.mx-feature a.button:any-link {
+  background: #ec111a;
+  color: #fff;
+  border: 0;
+  border-radius: 24px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (width <= 767px) {
+  body.mx .section.mx-l1-combo .cards.mx-feature .mx-card {
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  body.mx .section.mx-l1-combo .cards.mx-feature .mx-card-media {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    height: 200px;
+    order: -1;
+  }
+}
+
+/* TDC hero: serif second line */
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero h2 em,
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1 .cards.mx-hero h2 i {
+  font-family: 'Scotia Headline', 'Scotia Serif', Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  display: block;
+}
+
+/* TDC secondary bands — stacked; kinds mirror prod folleto / banner / feature / band-banner */
+body.mx main > .section.mx-l1-bands {
+  padding: 48px 0 56px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card {
+  min-height: 0;
+  height: auto;
+  max-height: none;
+}
+
+/* Prod order: 1 folleto(~132) → 2–4 banners(~307) → 5–6 features(~294) → 7–8 band-banner(~400) */
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(1) {
+  min-height: 132px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(1) .mx-card-media {
+  max-height: 80px;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(1) .mx-card-media img {
+  max-height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+2):nth-child(-n+4) {
+  min-height: 307px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+5):nth-child(-n+6) {
+  min-height: 294px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+5):nth-child(-n+6) .mx-card-media {
+  max-height: 120px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+5):nth-child(-n+6) .mx-card-media img {
+  max-height: 96px;
+  width: auto;
+  object-fit: contain;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+7) {
+  min-height: 400px;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card-media {
+  min-height: 0;
+}
+
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-rewards {
+  padding: 56px max(25px, calc((100% - 1280px) / 2));
+  min-height: 0;
+}
+
+body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-faq {
+  padding: 40px 0 48px;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-list {
+    gap: 28px;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(1) {
+    min-height: 160px;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+2):nth-child(-n+6) {
+    min-height: 300px;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+7) {
+    min-height: 380px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-tdc {
+    padding: 28px 0 36px;
+  }
+
+  /* Prod mobile tiles ~610–716px — densify picker cards (desktop untouched) */
+  body.mx:has(.cards.mx-tdc-picker) .cards.mx-tdc-picker .mx-list {
+    gap: 24px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) .cards.mx-tdc-picker .mx-tdc-header {
+    padding: 24px 16px 30px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) .cards.mx-tdc-picker .mx-tdc-header .mx-card-media img {
+    height: 180px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) .cards.mx-tdc-picker .mx-card-body {
+    padding: 24px 18px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) .cards.mx-tdc-picker .mx-tdc-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+2):nth-child(-n+4) {
+    min-height: 440px;
+  }
+
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card:nth-child(n+7) {
+    min-height: 460px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-rewards {
+    min-height: 0;
+    padding: 40px 25px 48px;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-marquee {
+    min-height: 160px;
+    padding: 24px 0;
+  }
+
+  body.mx:has(.cards.mx-tdc-picker) main > .section.mx-l1-tdc {
+    padding-top: 48px;
+  }
+
+  body.mx main > .section.mx-l1-bands {
+    padding: 36px 0 48px;
+  }
+}
+
+/* Skip equalize stretch on TDC bands — natural / nth-child heights */
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card {
+  height: auto !important;
+}
+
+body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-l1-bands .cards.mx-boxes .mx-card-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Créditos / servicios denser product rhythm */
+body.mx main > .section.mx-l1-products {
+  padding: 24px 0 16px;
+}
+
+body.mx main > .section.mx-l1-products.mx-l1-anchor-tdc,
+body.mx main > .section.mx-l1-products.mx-l1-anchor-crediauto,
+body.mx main > .section.mx-l1-products.mx-l1-anchor-hipotecarios,
+body.mx main > .section.mx-l1-products.mx-l1-anchor-prestamos {
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+
+body.mx .section.mx-l1-products .cards.mx-products .mx-card {
+  max-height: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* Servicios icon cards: compact, not 180px photo banners */
+body.mx:has(.section.mx-l1-title-svc) .cards.mx-products .mx-card-media,
+body.mx main > .section.mx-l1-products:has(img[src$=".svg"]) .mx-card-media {
+  height: auto;
+  min-height: 88px;
+  padding: 20px 16px 0;
+  background: #fff;
+}
+
+body.mx:has(.section.mx-l1-title-svc) .cards.mx-products .mx-list {
+  gap: 20px 18px;
+}
+
+body.mx:has(.section.mx-l1-title-svc) .cards.mx-products .mx-card-body {
+  padding: 16px 16px 20px;
+}
+
+body.mx:has(.section.mx-l1-title-svc) main > .section.mx-l1-products {
+  padding: 28px 0 32px;
+}
+
+body.mx:has(.section.mx-l1-title-svc) main > .section.mx-l1-title-svc {
+  padding: 20px 15px 12px;
+}
+
+/* Seguros page rhythm: FAQ + combo spacing */
+body.mx:has(.section.mx-hero-split) main > .section.mx-l1-combo {
+  padding: 32px 0 16px;
+}
+
+/* Mobile densify: créditos / inversiones / servicios / cuentas keys (desktop untouched) */
+@media (width <= 767px) {
+  body.mx:has(.section.mx-l1-ribbon):not(:has(.mx-l1-seguros-tabs), :has(.mx-l1-cuentas-tabs)) main > .section.mx-l1-products {
+    padding: 32px 0 28px;
+  }
+
+  body.mx:has(.section.mx-l1-ribbon):not(:has(.mx-l1-seguros-tabs), :has(.mx-l1-cuentas-tabs)) .cards.mx-products .mx-list {
+    gap: 24px;
+  }
+
+  body.mx:has(.section.mx-l1-ribbon):not(:has(.mx-l1-seguros-tabs), :has(.mx-l1-cuentas-tabs)) .cards.mx-products .mx-card {
+    min-height: 280px !important;
+  }
+
+  body.mx:has(.section.mx-l1-ribbon):not(:has(.mx-l1-seguros-tabs), :has(.mx-l1-cuentas-tabs)) main > .section.mx-l1-consejos {
+    padding: 36px 15px 48px;
+  }
+
+  body.mx:has(.section.mx-l1-ribbon):not(:has(.mx-l1-seguros-tabs), :has(.mx-l1-cuentas-tabs)) main > .section.mx-l1-faq {
+    padding: 40px 0 56px;
+  }
+
+  body.mx:has(.section.mx-l1-title-inv) .cards.mx-products .mx-card {
+    min-height: 380px !important;
+  }
+
+  body.mx:has(.section.mx-l1-title-inv) .cards.mx-products .mx-list {
+    gap: 24px;
+  }
+
+  body.mx:has(.section.mx-l1-title-inv) main > .section.mx-l1-tasas {
+    padding: 48px 0 64px;
+  }
+
+  body.mx:has(.section.mx-l1-title-svc) .cards.mx-products .mx-card {
+    min-height: 260px !important;
+  }
+
+  body.mx:has(.section.mx-l1-title-svc) .cards.mx-products .mx-list {
+    gap: 22px;
+  }
+
+  body.mx:has(.section.mx-hero-split) .section.mx-l1-seguros.mx-tab-active {
+    padding: 28px 0 40px;
+  }
+
+  body.mx:has(.section.mx-hero-split) main > .section.mx-l1-faq {
+    padding: 40px 0 56px;
+  }
+}
+
+/* Inversiones: match prod .card--feature ~364px densité */
+body.mx:has(.section.mx-l1-title-inv) .cards.mx-products .mx-card-body {
+  padding: 24px;
+}
+
+body.mx:has(.section.mx-l1-title-inv) .cards.mx-products h3 {
+  font-size: 22px;
+  line-height: 28px;
+  margin-bottom: 10px;
+}
+
+body.mx:has(.section.mx-l1-title-inv) .cards.mx-products .mx-list {
+  gap: 28px 24px;
+}
+
+body.mx:has(.section.mx-l1-title-inv) .cards.mx-products .mx-card {
+  min-height: 364px;
+}
+
+body.mx:has(.section.mx-l1-title-inv) main > .section.mx-l1-products {
+  padding: 28px 0 24px;
+}
+
+body.mx:has(.section.mx-l1-title-inv) main > .section.mx-l1-tasas {
+  padding: 48px 0 56px;
+}
+
+/* Cuentas: densify keys + product rhythm toward prod feature bands */
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys {
+  padding: 32px 0 26px;
+}
+
+/* prod h2.subtitle: Scotia-Headline 24px, 64px above the key strip */
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys > div > h2 {
+  margin: 0 0 57px;
+  font-size: 24px;
+  line-height: 26.4px;
+}
+
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys {
+  min-height: 140px;
+}
+
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card {
+  padding: 8px 12px 16px;
+}
+
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-products {
+  padding: 40px 0 48px;
+}
+
+body.mx:has(.section.mx-l1-keys) .cards.mx-products .mx-list {
+  gap: 40px 28px;
+}
+
+body.mx:has(.section.mx-l1-keys) .cards.mx-products .mx-card-media {
+  min-height: 200px;
+}
+
+body.mx:has(.section.mx-l1-keys) .cards.mx-products .mx-card-body {
+  padding: 24px 22px 28px;
+}
+
+/* Cuentas Centro de Ayuda = prod container--color #f5f6fc band: H2 on top, question list
+   (686px, 45px rows, #333 links, hairline separators) + 558px lighthouse illustration */
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-help {
+  padding: 40px 0;
+  background: #f5f6fc;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div {
+  align-items: start;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 {
+  margin: 0;
+  line-height: 26.4px;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help p.mx-help-sub,
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 + p {
+  margin: 75px 0 0;
+  padding-bottom: 11px;
+  font-family: var(--mx-headline);
+  font-size: 22.4px;
+  line-height: 24.64px;
+  color: #757575;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help p.mx-help-sub strong,
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 + p strong {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+/* prod div.faq: flex row, 5px block padding, hairline; the link stretches to the 34px-tall
+   ">" paragraph (56px on phones), so 1-line rows are 45px and longer ones grow by 24px lines */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help ul li {
+  padding: 5px 0;
+  border-bottom: 1px solid #e2e8ee;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help ul li a {
+  align-items: flex-start;
+  box-sizing: border-box;
+  gap: 0;
+  min-height: 34px;
+  padding: 0;
+  font-family: var(--mx-sans);
+  line-height: 24px;
+  color: #333;
+}
+
+/* prod row marker is a plain 16px ">" in its own 10px column (link text gets row − 10px) */
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help ul li a::after {
+  content: ">";
+  flex: 0 0 10px;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: right;
+}
+
+body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help img {
+  width: 558px;
+  max-width: 100%;
+  margin: 26px 0 0;
+}
+
+@media (width >= 768px) {
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div {
+    grid-template-columns: minmax(0, 686fr) minmax(0, 558fr);
+    gap: 36px;
+    padding: 0;
+  }
+}
+
+/* prod FAQ "Información adicional": 24px regular #515151 label, 62px row, #d6d6d6 hairline,
+   red chevron; no top rule */
+body.mx main > .section.mx-l1-faq-single .accordion details {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion summary {
+  position: relative;
+  box-sizing: border-box;
+  height: 62px;
+  padding: 12px 54px 0 9px;
+  border-bottom: 1px solid #d6d6d6;
+  font-family: var(--mx-sans);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 49px;
+  color: #515151;
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion summary p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion summary:hover,
+body.mx main > .section.mx-l1-faq-single .accordion details[open] > summary {
+  color: #515151;
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion summary::after {
+  position: absolute;
+  right: 21px;
+  top: 25px;
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  border: solid #ec111a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion details[open] > summary::after {
+  top: 31px;
+  transform: rotate(-135deg);
+}
+
+/* Equalize: don't force landmark heights on mx-media / mx-products */
+body.mx .section.mx-l1-products .cards.mx-media .mx-card,
+body.mx .section.mx-l1-seguros .cards.mx-media .mx-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* =========================================================================
+   Cuentas interactions (parité prod): T&C + QR modales, QR sticky, FAQ/legacy toggles
+   ========================================================================= */
+
+/* --- QR sticky bar (prod .stickyband: fixed bottom, CTA opens QR modal) --- */
+body.mx main > .section.mx-l1-cuentas-qr-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 12px 24px;
+  background: var(--mx-stone, #e9e4d8);
+  box-shadow: 0 -2px 14px rgb(0 0 0 / 14%);
+}
+
+body.mx main > .section.mx-l1-cuentas-qr-sticky .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+body.mx main > .section.mx-l1-cuentas-qr-sticky .default-content-wrapper p {
+  margin: 0;
+}
+
+body.mx main > .section.mx-l1-cuentas-qr-sticky .mx-qr-sticky-copy {
+  font-size: 16px;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-cuentas-qr-sticky a {
+  display: inline-block;
+  padding: 12px 36px;
+  background: var(--mx-red-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+/* keep the last page content clear of the fixed bar */
+body.mx:has(.section.mx-l1-cuentas-qr-sticky) main {
+  padding-bottom: 76px;
+}
+
+@media (width <= 600px) {
+  body.mx main > .section.mx-l1-cuentas-qr-sticky .default-content-wrapper {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* --- "Cuentas que ya no se comercializan" collapse affordance (closed by default, prod) --- */
+body.mx main > .section.mx-l1-cuentas-legacy .mx-legacy-toggle {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 70px;
+  padding: 20px 26px;
+  cursor: pointer;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy.mx-has-ico .mx-legacy-toggle {
+  padding-left: 66px;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .mx-legacy-toggle:focus-visible {
+  outline: 2px solid #007eab;
+  outline-offset: -2px;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy .mx-legacy-toggle::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 0;
+  border-right: 1.5px solid #8230df;
+  border-bottom: 1.5px solid #8230df;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy:not(.mx-collapsed) .mx-legacy-toggle::after {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+
+body.mx main > .section.mx-l1-cuentas-legacy.mx-collapsed .default-content-wrapper p:not(.mx-legacy-ico),
+body.mx main > .section.mx-l1-cuentas-legacy.mx-collapsed .cards-wrapper {
+  display: none;
+}
+
+body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-faq.mx-l1-faq-single {
+  padding: 64px 0 48px;
+}
+
+/* --- FAQ single toggle (prod "Información adicional" = one disclosure) --- */
+body.mx main > .section.mx-l1-faq-single .accordion h4 {
+  margin: 18px 0 4px;
+  font-family: var(--mx-bold, var(--mx-sans));
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+body.mx main > .section.mx-l1-faq-single .accordion p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+/* --- L1 fragment modal (ported for MX; l1.css is not loaded on MX pages) --- */
+body.mx.l1-modal-open {
+  overflow: hidden;
+}
+
+.mx .l1-modal,
+dialog.l1-modal {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 40px rgb(0 0 0 / 25%);
+  color: #333;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+dialog.l1-modal::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+dialog.l1-modal .l1-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 32px 12px;
+  background: #fff;
+}
+
+dialog.l1-modal .l1-modal-title {
+  margin: 0;
+  font-family: var(--mx-headline);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #1e1117;
+}
+
+dialog.l1-modal .l1-modal-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='%23333' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center;
+  cursor: pointer;
+}
+
+dialog.l1-modal .l1-modal-body {
+  padding: 0 32px 32px;
+  overflow: auto;
+  text-align: center;
+}
+
+dialog.l1-modal .l1-modal-body p {
+  margin: 0 0 12px;
+}
+
+dialog.l1-modal .l1-modal-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+dialog.l1-modal .l1-modal-body a:any-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 32px;
+  background: var(--mx-red-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+/* T&C legal modal: left-aligned fine print, no button styling on bare links */
+dialog.l1-modal .l1-modal-body:has(p:nth-of-type(2)) {
+  text-align: left;
+}
+
+/* =========================================================================
+   Cuentas — tablet (600–1023px, page zoomed 75% → ~1093 CSS px) and mobile (≤599px) parity.
+   Prod containers: 987px at x=53 on tablet, 295px at x=40 on mobile; prod scales 16px copy to
+   18/27 below 600px. Scoped to the cuentas page (only page with .mx-l1-keys).
+   ========================================================================= */
+@media (width >= 600px) and (width <= 1023px) {
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-list,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-account > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-features > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-blog > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-help > div {
+    max-width: calc(100% - 106px);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-split {
+    padding-inline: 53px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-legacy {
+    max-width: calc(100% - 50px);
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs > div {
+    padding-inline: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .default-content-wrapper {
+    max-width: calc(100% - 50px);
+  }
+
+  /* keys: six 164px columns, 132px copy */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card {
+    padding: 0 16px 16px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys > div > h2 {
+    margin-bottom: 64px;
+  }
+
+  /* tabs shrink like prod flex items (labels wrap up to 4 lines, one 113px row); prod li: flex 0 1 auto with min-width auto (shrinks down to its longest word, never below) */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+    flex: 0 1 auto;
+    min-width: auto;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link {
+    height: 100%;
+    min-height: 113px;
+    white-space: normal;
+  }
+
+  /* extranjero band: copy column = right half of the band, heading wraps */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body {
+    width: 100%;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body > * {
+    max-width: none;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature h3 {
+    white-space: normal;
+  }
+
+  /* productos: three 316px cards, 13px apart */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-list {
+    grid-template-columns: repeat(3, minmax(0, 316px));
+    column-gap: 13px;
+  }
+
+  /* blog: three 296px cards, space-around */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-list {
+    grid-template-columns: repeat(3, minmax(0, 296px));
+  }
+
+  /* help: 525px list + 426px illustration */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div {
+    display: grid;
+    grid-template-columns: minmax(0, 525fr) minmax(0, 426fr);
+    gap: 36px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div > div {
+    order: 0;
+  }
+
+  /* prod: the H2 spans the row, the illustration starts 9px under it */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help img {
+    width: 100%;
+    margin-top: 35px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 + p {
+    margin-top: 26px;
+    padding: 6px 0 10px;
+  }
+
+  /* FAQ row spans the full width on tablet (prod .contactBlurb loses its margins) */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-faq.mx-l1-faq-single > div {
+    max-width: none;
+  }
+}
+
+/* Singular band stacks below 1024px: 450px photo, 530px beige panel with centred content */
+@media (width <= 1023px) {
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-media {
+    flex: none;
+    order: 1;
+    width: 100%;
+    max-width: none;
+    height: 450px;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-media img {
+    object-position: 50% 50%;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .cards.mx-feature .mx-card-body {
+    flex: none;
+    order: 2;
+    box-sizing: border-box;
+    height: 530px;
+    padding: 40px;
+  }
+}
+
+@media (width <= 599px) {
+  /* sky hero on phones: photo full width on top (prod bg 100% auto), copy from y=280 */
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media,
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media picture {
+    bottom: auto;
+    height: auto;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    object-fit: fill;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-body {
+    padding: 290px 32px 72px;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text {
+    max-width: none;
+    padding: 32px 0 0;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky h2 {
+    font-size: 36px;
+    line-height: 39.6px;
+  }
+
+  body.mx main > .section.mx-l1 .cards.mx-hero .mx-card.mx-sky .mx-card-text > p:has(img) {
+    padding: 13px 0 7px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-media {
+    display: block !important;
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+
+  /* prod rescales 16px copy to 18/27 on phones */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:not(.button-wrapper),
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul li,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-split p:not(.button-wrapper),
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-split li,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:not(.button-wrapper),
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text li,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text h3,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-cta a,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body p:not(.button-wrapper) {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-account > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-features > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-blog > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-help > div,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys > div {
+    max-width: calc(100% - 80px);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-split {
+    padding-inline: 40px;
+  }
+
+  /* keys: two columns, 133px copy */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card {
+    width: auto;
+    max-width: none;
+    padding: 0 7px;
+  }
+
+  /* prod first row carries 16px above and below the copy (rows 2–3 none) */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card:nth-child(-n+2) {
+    padding-bottom: 16px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card:nth-child(-n+2) .mx-card-media {
+    margin-bottom: 16px;
+  }
+
+  /* tabs: horizontally scrolling strip, 3.5 tabs visible, one word per line */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-list,
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: none;
+    margin: 96px 25px 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-card {
+    flex: 0 0 calc((100vw - 80px) / 3.5);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .cards.mx-ribbon .mx-ribbon-link {
+    width: 100%;
+    height: 137px;
+    padding: 8px 0;
+    font-size: 16px;
+    white-space: normal;
+    word-spacing: 100vw;
+  }
+
+  /* account pane: 200px photo on top, 18/27 copy with 18px paragraph rhythm */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-media {
+    height: 200px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:not(.button-wrapper) {
+    margin: 18px 0;
+  }
+
+  /* extranjero band: no illustration, 32px padding, 28px heading */
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card {
+    min-height: 0;
+    padding: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-media {
+    display: none !important;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-bands .cards.mx-feature .mx-card-body {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 32px;
+  }
+
+  body.mx .section.mx-l1-cuentas-bands .cards.mx-feature h3 {
+    font-size: 28px;
+    line-height: 30.8px;
+    white-space: normal;
+  }
+
+  /* split cards: 200px photo on top */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-split .cards.mx-feature .mx-card-body {
+    padding: 36px;
+  }
+
+  /* productos + blog: single 295px column, 36px apart */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-list,
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 0;
+  }
+
+  /* Singular panel: copy at full width */
+  body.mx .section.mx-l1-cuentas-promo .mx-card-text h3 {
+    max-width: none;
+  }
+
+  /* help: H2, illustration, then the question list (prod stacking order) */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div > div:first-child {
+    display: contents;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 {
+    order: 1;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div > div:last-child {
+    order: 2;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help > div > div:first-child > :not(h2) {
+    order: 3;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help img {
+    width: 100%;
+    margin: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help h2 + p {
+    margin-top: 48px;
+    padding: 6px 0 10px;
+    line-height: 33.6px;
+  }
+
+  /* ya no se comercializan: label wraps on 26px lines inside the 72px header */
+  body.mx main > .section.mx-l1-cuentas-legacy .mx-legacy-toggle {
+    min-height: 70px;
+    padding-block: 9px;
+    line-height: 26px;
+  }
+
+  /* card copy rhythm on phones: 18px paragraph margins plus prod's blank (&nbsp;) 27px lines */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > h3 + p:not(.button-wrapper) {
+    margin-bottom: 45px; /* flex column: no collapse with the next 18px top margin → 63px like prod */
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs {
+    padding-bottom: 58px;
+  }
+
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p strong,
+  body.mx main > .section.mx-l1-cuentas-split p strong {
+    line-height: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text ul,
+  body.mx main > .section.mx-l1-cuentas-split ul {
+    margin-bottom: 55px;
+  }
+
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-cta,
+  body.mx .section.mx-l1-cuentas-account .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child,
+  body.mx main > .section.mx-l1-cuentas-split p.button-wrapper {
+    margin-bottom: 18px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split h3 + p {
+    margin: 18px 0 32px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split h4 {
+    margin-bottom: 45px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split p {
+    margin-bottom: 18px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split .mx-card.mx-right h3 + p {
+    margin: 45px 0 63px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-split li:last-child {
+    margin-bottom: 0;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p:has(> a:only-child):last-child a:not(.button) {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  /* prod: teaser + <br><br> blank line (27px on phones) */
+  body.mx .section.mx-l1-cuentas-blog .cards.mx-products .mx-card-text > p:not(.mx-card-cta, .button-wrapper) {
+    padding-bottom: 27px;
+  }
+
+  /* productos on phones: 18/27 copy, icon paragraph 57px with 18px margins (prod scale) */
+  body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-media {
+    height: 57px;
+    margin: 18px 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.mx-spacer {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  body.mx .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p:not(.button-wrapper, .mx-spacer),
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-cuentas-features .cards.mx-products .mx-card-text > p.button-wrapper {
+    margin: 18px 0;
+  }
+
+  /* keys copy keeps a 24px line on phones */
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys .cards.mx-keys .mx-card-text p {
+    line-height: 24px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys > div > h2 {
+    margin-bottom: 64px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-keys {
+    padding-bottom: 51px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-tabs .default-content-wrapper {
+    max-width: calc(100% - 50px);
+    padding: 0;
+  }
+
+  body.mx .section.mx-l1-cuentas-promo .mx-card-art img {
+    max-width: none;
+  }
+
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help ul li a {
+    min-height: 56px;
+  }
+
+  /* prod ">" paragraph keeps 16px margins on phones: the marker sits on the second line */
+  body.mx:has(.section.mx-l1-keys) .section.mx-l1-help .columns.mx-help ul li a::after {
+    margin-top: 16px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-cuentas-legacy {
+    max-width: calc(100% - 50px);
+  }
+
+  body.mx main > .section.mx-l1-cuentas-legacy.mx-has-ico .mx-legacy-toggle {
+    padding: 9px 41px 9px 81px;
+  }
+
+  body.mx:has(.section.mx-l1-keys) main > .section.mx-l1-help {
+    padding: 40px 0 65px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-note {
+    padding-bottom: 56px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-features .default-content-wrapper p {
+    margin-top: 16px;
+  }
+
+  body.mx main > .section.mx-l1-cuentas-legacy .default-content-wrapper p.mx-legacy-ico {
+    left: 41px;
+  }
+
+  /* FAQ row 73px, lighter label */
+  body.mx main > .section.mx-l1-faq-single .accordion summary {
+    height: 73px;
+    padding-top: 13px;
+    color: #747474;
+  }
+
+  body.mx main > .section.mx-l1-faq-single .accordion summary:hover,
+  body.mx main > .section.mx-l1-faq-single .accordion details[open] > summary {
+    color: #747474;
+  }
+}

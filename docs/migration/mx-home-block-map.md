@@ -1,5 +1,10 @@
 # Scotiabank México homepage — section → block map
 
+> **Avant toute nouvelle migration**, exécuter d'abord `pre-migration-rules.md` (comparaison
+> item-par-item prod sur desktop/tablet/mobile → reuse map avant de coder). Ce fichier est un
+> exemple de reuse map rempli (homepage).
+
+
 Source: `https://www.scotiabank.com.mx/` (es-MX). Target (xwalk / Universal Editor, AEM 4802):
 `/content/scotia/mx/es/index`, DAM `/content/dam/scotia/mx`, template `Scotia EDS Page`, header /
 footer Experience Fragments `/content/experience-fragments/scotia/mx/es/site/{header,footer}/master`

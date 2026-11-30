@@ -76,6 +76,28 @@ The repository provides the basic structure, blocks, and configuration needed to
 
 ## Key Concepts
 
+### Migrating a page (reuse-first)
+
+Before migrating any page (Scotia MX `.mx` or other markets), **first run the reuse-first
+pre-migration step** in [`docs/migration/pre-migration-rules.md`](docs/migration/pre-migration-rules.md):
+open the prod page in real Chrome (headed) at desktop/tablet/mobile and compare it, section by
+section, against the existing MX block inventory, producing a reuse map (reuse as-is / reuse with a
+small extension / new variant) **before writing any code**. Reference reuse maps already filled in:
+`docs/migration/mx-home-block-map.md` (homepage) and `import-work/tools/mx/L1-REUSE-PLAN.md` (L1).
+Validate results with a real visual diff (SSIM + pixel %), not only landmark heights.
+
+**Completeness rule — never overclaim:** do not declare a migration "complete / perfect /
+pixel-perfect" until a full prod↔local comparison, **section by section and viewport by viewport**,
+has been done at the very end with proof (aligned captures + DOM measurements). Final QA must be
+**adversarial** (assume deltas exist, prove otherwise). If any section was not re-compared after the
+last fix, the status is "in progress", not "complete".
+
+**QA model routing:** migration QA follows the EDS Architect/Dev/QA prompt in
+[`docs/migration/eds-migration-qa-prompt.md`](docs/migration/eds-migration-qa-prompt.md) — **Opus
+5.5** for architecture (Phase 1) and visual/performance QA (Phase 4), **Sonnet 5.5** for development
+(Phase 2) and bulk/data QA (Phase 3); print `[MODÈLE ACTIF : <model> | RAISON : <…>]` on each phase
+switch. See also [`docs/migration/pre-migration-rules.md`](docs/migration/pre-migration-rules.md).
+
 ### Content
 
 CMS authored content is a key part of every AEM Website. The content of a page is broken into sections. Sections can have default content (text, headings, links, etc.) as well as content in blocks.

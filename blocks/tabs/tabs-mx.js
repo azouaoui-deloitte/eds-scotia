@@ -1,12 +1,20 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { loadCSS } from '../../scripts/aem.js';
+
+const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
 
 /**
  * Scotiabank México tabs ("Administra tu patrimonio"): one tab per row (label), each paired by
  * order with the following sections styled "mx-tab", so a panel can hold any blocks and stays a
  * regular, editable section. The tab bar scrolls horizontally on small screens like prod.
+ * Each panel gets `data-mx-tab="<label slug>"` (e.g. "cuenta-digital") for per-tab spacing in
+ * tabs-mx.css, which styles the tab bar and the blocks inside the panels.
  * @param {Element} block the tabs block
  */
 export default function decorate(block) {
+  loadCSS(`${window.hlx.codeBasePath}/blocks/tabs/tabs-mx.css`);
   const section = block.closest('.section');
   const panels = [];
   for (let s = section?.nextElementSibling; s?.classList.contains('mx-tab'); s = s.nextElementSibling) panels.push(s);
@@ -35,6 +43,7 @@ export default function decorate(block) {
     const panel = panels[i];
     if (panel) {
       panel.id = panel.id || `mx-panel-${uid}-${i}`;
+      panel.dataset.mxTab = slug(label.textContent);
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', button.id);
       button.setAttribute('aria-controls', panel.id);

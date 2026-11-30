@@ -197,8 +197,28 @@
               "value": "mx-feature"
             },
             {
+              "name": "MX: L1 product cards (arrow CTA)",
+              "value": "mx-products"
+            },
+            {
               "name": "MX: notice box",
               "value": "mx-notice"
+            },
+            {
+              "name": "MX: TDC colored tile picker",
+              "value": "mx-tdc-picker"
+            },
+            {
+              "name": "MX: ScotiaRewards calculator",
+              "value": "mx-rewards-calculator"
+            },
+            {
+              "name": "MX: ribbon hash nav (créditos)",
+              "value": "mx-ribbon"
+            },
+            {
+              "name": "MX: rewards illustration marquee",
+              "value": "mx-marquee"
             }
           ]
         }
@@ -394,6 +414,50 @@
             {
               "name": "Icon centred in a half-width box",
               "value": "icon-half"
+            },
+            {
+              "name": "TDC header: teal (#016d7c)",
+              "value": "hdr-teal"
+            },
+            {
+              "name": "TDC header: silver",
+              "value": "hdr-silver"
+            },
+            {
+              "name": "TDC header: gold",
+              "value": "hdr-gold"
+            },
+            {
+              "name": "TDC header: lavender",
+              "value": "hdr-lavender"
+            },
+            {
+              "name": "TDC header: pink",
+              "value": "hdr-pink"
+            },
+            {
+              "name": "TDC header: sky blue",
+              "value": "hdr-sky"
+            },
+            {
+              "name": "Rewards rate 0.5%",
+              "value": "rate-005"
+            },
+            {
+              "name": "Rewards rate 0.75%",
+              "value": "rate-0075"
+            },
+            {
+              "name": "Rewards rate 1%",
+              "value": "rate-010"
+            },
+            {
+              "name": "Rewards rate 1.5%",
+              "value": "rate-015"
+            },
+            {
+              "name": "Ribbon active",
+              "value": "active"
             }
           ]
         }

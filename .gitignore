@@ -15,3 +15,6 @@ import-work/
 
 # local aem up preview artifacts
 content/
+
+# playwright-cli scratch (console / page debug logs)
+.playwright-cli/

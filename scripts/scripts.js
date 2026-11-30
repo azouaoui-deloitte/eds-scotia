@@ -171,6 +171,8 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // Authorable head polish (verification-2, lang, link rel=canonical) — values from meta only
+  import('./page-meta.js').then((m) => m.default());
   const main = doc.querySelector('main');
   if (main && !doc.documentElement.dataset.experienceFragments) {
     experienceFragmentBlocks = decorateExperienceFragments(main);
@@ -240,6 +242,8 @@ async function loadLazy(doc) {
   // eslint-disable-next-line import/no-cycle
   if (main.querySelector('a[href*="/modals/"], a[href*="/tooltips/"]')) import('./l1-modal.js').then((m) => m.default(main));
   if (main.querySelector('.section.subnav-select')) import('./l1-subnav.js').then((m) => m.default(main));
+  // MX cuentas: collapse affordance for "ya no se comercializan" (scoped to that section)
+  if (main.querySelector('.section.mx-l1-cuentas-legacy')) import('./mx-cuentas.js').then((m) => m.default(main));
   // MX: the footer Experience Fragment carries its own back-to-top button
   if (!document.body.classList.contains('mx')) decorateBackToTop();
 

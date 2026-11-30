@@ -22,6 +22,94 @@
         "label": "Keywords"
       },
       {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image (OG / Twitter)",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "canonical",
+        "label": "Canonical URL",
+        "description": "Public absolute URL without .aspx (e.g. https://www.scotiabank.com.mx/)."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "twitter:card",
+        "label": "Twitter Card",
+        "options": [
+          {
+            "name": "summary",
+            "value": "summary"
+          },
+          {
+            "name": "summary_large_image",
+            "value": "summary_large_image"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "twitter:site",
+        "label": "Twitter Site"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "og:locale",
+        "label": "OG Locale"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "og:type",
+        "label": "OG Type"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content-language",
+        "label": "Content Language"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "google-site-verification",
+        "label": "Google Site Verification (1)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "google-site-verification-2",
+        "label": "Google Site Verification (2)",
+        "description": "Second verification token. Rendered as an additional google-site-verification meta via scripts."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "facebook-domain-verification",
+        "label": "Facebook Domain Verification"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "json-ld",
+        "label": "JSON-LD (legacy single)",
+        "description": "Single JSON-LD for UE/Franklin OOTB. For multiple scripts (Corporation + WebSite + FAQ…), use Sites Page Properties → SEO / Metadata → JSON-LD blocks multifield (./jsonLdBlocks)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "jsonLdBlocks",
+        "multi": true,
+        "label": "JSON-LD blocks",
+        "description": "One complete JSON-LD object per entry; each becomes a separate application/ld+json script. Prefer Sites page-properties multifield for authoring."
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "template",
@@ -463,8 +551,28 @@
             "value": "mx-feature"
           },
           {
+            "name": "MX: L1 product cards (arrow CTA)",
+            "value": "mx-products"
+          },
+          {
             "name": "MX: notice box",
             "value": "mx-notice"
+          },
+          {
+            "name": "MX: TDC colored tile picker",
+            "value": "mx-tdc-picker"
+          },
+          {
+            "name": "MX: ScotiaRewards calculator",
+            "value": "mx-rewards-calculator"
+          },
+          {
+            "name": "MX: ribbon hash nav (créditos)",
+            "value": "mx-ribbon"
+          },
+          {
+            "name": "MX: rewards illustration marquee",
+            "value": "mx-marquee"
           }
         ]
       }
@@ -660,6 +768,50 @@
           {
             "name": "Icon centred in a half-width box",
             "value": "icon-half"
+          },
+          {
+            "name": "TDC header: teal (#016d7c)",
+            "value": "hdr-teal"
+          },
+          {
+            "name": "TDC header: silver",
+            "value": "hdr-silver"
+          },
+          {
+            "name": "TDC header: gold",
+            "value": "hdr-gold"
+          },
+          {
+            "name": "TDC header: lavender",
+            "value": "hdr-lavender"
+          },
+          {
+            "name": "TDC header: pink",
+            "value": "hdr-pink"
+          },
+          {
+            "name": "TDC header: sky blue",
+            "value": "hdr-sky"
+          },
+          {
+            "name": "Rewards rate 0.5%",
+            "value": "rate-005"
+          },
+          {
+            "name": "Rewards rate 0.75%",
+            "value": "rate-0075"
+          },
+          {
+            "name": "Rewards rate 1%",
+            "value": "rate-010"
+          },
+          {
+            "name": "Rewards rate 1.5%",
+            "value": "rate-015"
+          },
+          {
+            "name": "Ribbon active",
+            "value": "active"
           }
         ]
       }

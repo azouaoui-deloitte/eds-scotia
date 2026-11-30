@@ -1,0 +1,789 @@
+/* Scotiabank México tabs ("Administra tu patrimonio"): tab bar + the blocks inside the tab panels
+   (sections styled "mx-tab"). Loaded by tabs-mx.js; every rule is scoped to body.mx and to the tab
+   block or the panel sections, so it outranks the generic mx.css card variants only here.
+   Prod (scotiabank.com.mx, section.sc-novedades): desktop sheets from 600px (prod zooms the page to
+   75% from 600 to 1023px, see styles/mx-spacing.css), key points / product cards switch at 720px,
+   md columns at 768px. Per-tab spacing exceptions use the panel's data-mx-tab (tab label slug). */
+/* stylelint-disable no-descending-specificity */
+
+/* ---------- tab bar ---------- */
+body.mx .tabs.mx .mx-tabs-scroll { overflow: auto hidden; }
+
+body.mx .tabs.mx .mx-tabs-list {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  margin: 32px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+body.mx .tabs.mx .mx-tabs-list li {
+  display: flex;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  border-bottom: 1px solid #e2e8ee;
+}
+
+body.mx .tabs.mx .mx-tabs-list li:hover { border-bottom: 2px solid #4d4d4d; }
+
+body.mx .tabs.mx .mx-tabs-list li.active,
+body.mx .tabs.mx .mx-tabs-list li.active:hover { border-bottom: 5px solid var(--mx-red-dark); }
+
+body.mx .tabs.mx .mx-tab {
+  flex: 1 1 auto;
+  margin: 0;
+  border: 0;
+  padding: 8px 32px;
+  background: none;
+  color: var(--mx-text);
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+body.mx .tabs.mx li.active .mx-tab { font-weight: 700; }
+
+body.mx .tabs.mx .mx-tab:focus { outline: none; }
+
+body.mx .tabs.mx .mx-tab:focus-visible {
+  outline: 2px solid var(--mx-text);
+  outline-offset: -2px;
+}
+
+/* prod below 720px: the strip is 250% of the row, 7 equal tabs, swiped horizontally */
+@media (width < 720px) {
+  body.mx .tabs.mx .mx-tabs-scroll { overflow: scroll hidden; }
+
+  body.mx .tabs.mx .mx-tabs-list {
+    justify-content: center;
+    width: 250%;
+  }
+
+  body.mx .tabs.mx .mx-tabs-list li { flex: 1 1 0; }
+
+  body.mx .tabs.mx .mx-tab { padding: 8px 0; }
+}
+
+/* from 720px prod's strip does not scroll: its 24px bottom margin collapses with the panel's
+   first top margin (max of both); the panel restores it with a 24px top margin */
+@media (width >= 720px) {
+  body.mx .tabs.mx .mx-tabs-scroll { overflow: visible; }
+
+  body.mx .tabs.mx .mx-tabs-list { margin-bottom: 0; }
+
+  body.mx main > .section.mx-tab > :first-child { margin-top: 24px; }
+}
+
+/* ---------- panel: default content (headings, intro copy) ---------- */
+body.mx main > .section.mx-tab > .default-content-wrapper { text-align: center; }
+
+body.mx main > .section.mx-tab > .default-content-wrapper > h2 {
+  margin: 64px 0 0;
+  font-family: var(--mx-headline);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+body.mx main > .section.mx-tab > .default-content-wrapper > h2 em {
+  display: block;
+  font-family: var(--mx-serif);
+  font-style: normal;
+}
+
+/* serif-only heading ("Beneficios", "Beneficios de ser cliente…") */
+body.mx main > .section.mx-tab > .default-content-wrapper > h2:has(> em:only-child) { font-family: var(--mx-serif); }
+
+body.mx main > .section.mx-tab > .default-content-wrapper > h2:last-child { margin-bottom: 64px; }
+
+body.mx main > .section.mx-tab > .default-content-wrapper > h2:has(em):has(+ p) { margin-bottom: 16px; }
+
+body.mx main > .section.mx-tab > .default-content-wrapper > p {
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab > .default-content-wrapper > p:last-child { margin-bottom: 64px; }
+
+/* panel intro: first heading 32px from the strip, its copy 32px above the next block */
+body.mx main > .section.mx-tab > .default-content-wrapper:first-child > h2:first-child { margin-top: 32px; }
+
+body.mx main > .section.mx-tab > .default-content-wrapper:first-child > h2:last-child,
+body.mx main > .section.mx-tab > .default-content-wrapper:first-child > p:last-child { margin-bottom: 32px; }
+
+/* logo heading (Singular): 16px top margin, copy 32px around */
+body.mx main > .section.mx-tab > .default-content-wrapper > p:first-child:has(> picture) {
+  margin-top: 16px;
+  line-height: 0;
+}
+
+body.mx main > .section.mx-tab > .default-content-wrapper > p:first-child:has(> picture) img {
+  width: auto;
+  height: 100px;
+}
+
+body.mx main > .section.mx-tab > .default-content-wrapper > p:first-child:has(> picture) + p { margin-top: 32px; }
+
+/* subtitle ("Descubre otros productos…") */
+body.mx main > .section.mx-tab > .default-content-wrapper > h3 {
+  margin: 64px 0;
+  font-family: Scotia-Headline, var(--mx-sans);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26.4px;
+}
+
+/* closing outline button ("Conoce más de Singular by Scotiabank") */
+body.mx main > .section.mx-tab > .default-content-wrapper > p.button-wrapper:last-child { margin-bottom: 32px; }
+
+body.mx main > .section.mx-tab > .default-content-wrapper > p.button-wrapper a.button {
+  margin: 0;
+  padding: 15px 30px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width < 600px) {
+  body.mx main > .section.mx-tab > div { padding-inline: 18px; }
+
+  body.mx main > .section.mx-tab > .default-content-wrapper > h2 { font-size: 28px; }
+
+  body.mx main > .section.mx-tab > .default-content-wrapper > h2 em,
+  body.mx main > .section.mx-tab > .default-content-wrapper > h2:has(> em:only-child) { font-size: 32px; }
+
+  body.mx main > .section.mx-tab > .default-content-wrapper > h3 { line-height: 36px; }
+}
+
+/* ---------- wide photo card with a white overlay (cards mx-tiles mx-wide) ---------- */
+body.mx main > .section.mx-tab .cards.mx-wide .mx-list {
+  display: block;
+  margin: 0 0 24px;
+  padding: 0 15px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide .mx-card-inner {
+  align-items: flex-start;
+  height: 460px;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide .mx-right .mx-card-inner { align-items: flex-end; }
+
+body.mx main > .section.mx-tab .cards.mx-wide .mx-card-media img { object-position: 0 0; }
+
+body.mx main > .section.mx-tab .cards.mx-wide .mx-card-body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: 100%;
+  border-radius: 7px;
+  padding: 18px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide h3 {
+  margin: 0 0 12px;
+  font-family: var(--mx-headline);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide .mx-card-text > p:not(.button-wrapper) {
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 24px;
+  list-style: none;
+  counter-reset: mx-step;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide ol li {
+  margin-bottom: 8px;
+  counter-increment: mx-step;
+}
+
+/* prod list--number: red step numbers hung in the 20px indent */
+body.mx main > .section.mx-tab .cards.mx-wide ol li::before {
+  content: counter(mx-step);
+  display: inline-block;
+  box-sizing: border-box;
+  width: 20px;
+  margin-left: -24px;
+  padding-right: 5px;
+  color: red;
+  font-weight: 600;
+  text-align: right;
+}
+
+body.mx main > .section.mx-tab .cards.mx-wide .button-wrapper { margin: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-wide p + .button-wrapper { margin-top: 16px; }
+
+body.mx main > .section.mx-tab .cards.mx-wide a.button:any-link {
+  display: block;
+  margin: 0;
+  padding: 6px 30px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width <= 768px) {
+  body.mx main > .section.mx-tab .cards.mx-wide .mx-card-media img { object-position: 70% 50%; }
+
+  body.mx main > .section.mx-tab .cards.mx-wide .mx-right .mx-card-media img { object-position: 25% 50%; }
+}
+
+/* below 992px the overlay is a plain block: the button keeps its 18px top margin */
+@media (width < 992px) {
+  body.mx main > .section.mx-tab .cards.mx-wide .button-wrapper,
+  body.mx main > .section.mx-tab .cards.mx-wide p + .button-wrapper { margin-top: 18px; }
+}
+
+/* prod: 434px photo boxes up to 767px, plus the box's own 24px bottom margin below 576px */
+@media (width <= 767px) {
+  body.mx main > .section.mx-tab .cards.mx-tiles:is(.mx-wide, .mx-mosaic) .mx-card-inner { height: 434px; }
+}
+
+@media (width < 576px) {
+  body.mx main > .section.mx-tab .cards.mx-wide .mx-list { margin-bottom: 48px; }
+
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card { margin-bottom: 48px; }
+}
+
+@media (width < 600px) {
+
+  body.mx main > .section.mx-tab .cards.mx-wide .mx-card-body { width: 100%; }
+
+
+  body.mx main > .section.mx-tab .cards.mx-wide a.button:any-link {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+/* ---------- Destacado mosaic: prod background positions ---------- */
+body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card-media img { object-position: 80% 0; }
+
+body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card:is(:first-child, :nth-child(5)) .mx-card-media img { object-position: 0 0; }
+
+@media (width <= 768px) {
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card:first-child .mx-card-media img { object-position: 50% 0; }
+}
+
+/* below 992px prod's overlay is a plain block: full-width overlays, the caption is an inline span
+   on the overlay's 24px line and the button sits 18px under it */
+@media (width < 992px) {
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-right .mx-card-inner { align-items: stretch; }
+
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-right .mx-card-body { max-width: none; }
+
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card-text > p:not(.button-wrapper, .mx-eyebrow) {
+    padding-bottom: 0;
+    line-height: 24px;
+  }
+
+  body.mx main > .section.mx-tab .cards.mx-mosaic .mx-card-text > .button-wrapper { margin-top: 18px; }
+}
+
+/* ---------- key points (cards mx-keys) ---------- */
+body.mx main > .section.mx-tab .cards.mx-keys .mx-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 18px 5%;
+  color: #2b2b2b;
+  text-align: center;
+}
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card-media { line-height: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card-media img {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-logo-lg .mx-card-media img { width: 200px; }
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card-text {
+  font-family: var(--mx-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 25.2px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card-text p { margin: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-keys-text .mx-card-text {
+  color: #000;
+  font-weight: 400;
+}
+
+/* key point with copy + outline button (Tienes más) */
+body.mx main > .section.mx-tab .cards.mx-keys .mx-wide .mx-card-text p:first-child:has(> strong:only-child) strong { font-weight: 900; }
+
+body.mx main > .section.mx-tab .cards.mx-keys .mx-wide .mx-card-text p:first-child:has(> strong:only-child) + p { font-weight: 500; }
+
+/* prod separates the button with one blank line (<br>) */
+body.mx main > .section.mx-tab .cards.mx-keys .mx-card-text .button-wrapper { margin-top: 25.2px; }
+
+body.mx main > .section.mx-tab .cards.mx-keys a.button:any-link {
+  margin: 0;
+  padding: 15px 30px;
+  font-size: 16px;
+  line-height: 22.4px;
+}
+
+@media (width >= 720px) {
+  body.mx main > .section.mx-tab .cards.mx-keys .mx-card {
+    width: 20%;
+    margin-bottom: 48px;
+    padding: 0;
+  }
+
+  body.mx main > .section.mx-tab .cards.mx-keys .mx-card.mx-wide { width: 30%; }
+
+  body.mx main > .section.mx-tab .cards.mx-keys .mx-card-text { padding: 0 18px; }
+
+  body.mx main > .section.mx-tab .cards.mx-keys-text .mx-card { width: 40%; }
+
+  body.mx main > .section.mx-tab .cards.mx-keys-text .mx-card:nth-last-child(-n + 2) { margin-bottom: 0; }
+
+  body.mx main > .section.mx-tab .cards.mx-keys-text .mx-card:nth-last-child(2n) .mx-card-text { border-right: 1px solid #d6d6d6; }
+}
+
+body.mx main > .section.mx-tab .cards.mx-keys-text { margin-bottom: 64px; }
+
+/* ---------- colour boxes (cards mx-boxes) ---------- */
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-list {
+  align-items: stretch;
+  margin: 0 -15px;
+  padding: 24px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 18px;
+  padding: 0 15px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-inner,
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-body { height: auto; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-body {
+  border-radius: 9px;
+  padding: 36px;
+  box-shadow: none;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text { display: block; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes h3 {
+  margin: 0 0 12px;
+  color: #1e1117;
+  font-family: var(--mx-serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-light h3 { color: #fff; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text > p:not(.button-wrapper) {
+  margin: 0;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-stone .mx-card-text { color: #1e1117; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text ul {
+  margin: 32px 0 0;
+  padding-left: 36px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text ul li {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--mx-text);
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 18px;
+  list-style: disc;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text ul li:first-child { margin-top: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-light .mx-card-text ul li { color: #fff; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text a:any-link:not(.button) {
+  border-bottom: 1px dotted;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text a:any-link:not(.button):hover { border-bottom: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-light .mx-card-text a:any-link:not(.button) { color: #fff; }
+
+/* prod separates the closing link with one blank line (<br>) */
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text > p.mx-link { margin-top: 24px; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-text ul + .button-wrapper { margin-top: 32px; }
+
+body.mx main > .section.mx-tab .cards.mx-boxes .button-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+body.mx main > .section.mx-tab .cards.mx-boxes a.button:any-link {
+  margin: 0;
+  overflow-wrap: normal;
+  padding: 12px 30px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 768px) {
+  body.mx main > .section.mx-tab .cards.mx-boxes .mx-list { padding: 0; }
+
+  body.mx main > .section.mx-tab .cards.mx-boxes .mx-card { flex: 1 1 0; }
+}
+
+/* prod p-md-30 */
+@media (width >= 768px) and (width <= 1024px) {
+  body.mx main > .section.mx-tab .cards.mx-boxes .mx-card-body { padding: 30px; }
+}
+
+/* ---------- Singular: product cards (cards mx-media) ---------- */
+body.mx main > .section.mx-tab .cards.mx-media .mx-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media .mx-card {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: rgb(0 0 0 / 11%) 0 2px 10px 0;
+  overflow: visible;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media .mx-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media .mx-card-media img {
+  height: 200px;
+  border-radius: 8px 8px 0 0;
+  aspect-ratio: auto;
+  object-position: 50% 50%;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media .mx-card-body {
+  flex: 1;
+  padding: 20px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media h3 {
+  margin: 0 0 16px;
+  color: #1e1117;
+  font-family: var(--mx-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-media .mx-ocean h3 { color: #fff; }
+
+@media (width >= 720px) {
+  body.mx main > .section.mx-tab .cards.mx-media .mx-list { align-items: stretch; }
+
+  body.mx main > .section.mx-tab .cards.mx-media .mx-card { width: 30%; }
+
+  body.mx main > .section.mx-tab .cards.mx-media h3 {
+    font-size: 20px;
+    line-height: 22px;
+  }
+}
+
+/* ---------- Singular: ScotiaRewards feature card (cards mx-feature) ---------- */
+body.mx main > .section.mx-tab .cards.mx-feature .mx-list { display: block; }
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 40px auto;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-inner {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  min-height: 400px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-media {
+  min-width: 0;
+  margin-bottom: -10px;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-media picture { display: contents; }
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 64px 56px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-text > p {
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-text { align-self: stretch; }
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art { line-height: 0; }
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art :is(picture, img) { display: block; }
+
+/* prod: the logo is 30% of the copy column */
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art img {
+  width: 30%;
+  height: auto;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art + p { margin-top: 32px; }
+
+body.mx main > .section.mx-tab .cards.mx-feature .button-wrapper { margin-top: 32px; }
+
+body.mx main > .section.mx-tab .cards.mx-feature a.button:any-link {
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 18px 30px;
+  background: #fff;
+  color: var(--mx-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+@media (width >= 768px) and (width <= 1024px) {
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card { margin: 32px auto; }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-inner {
+    grid-template-columns: 34% 68%;
+    min-height: 290px;
+  }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-body { padding: 42px 36px; }
+}
+
+@media (width <= 767px) {
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card {
+    margin: 24px auto;
+    border-radius: 10px;
+  }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-media { display: none; }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-body { padding: 32px 24px 36px; }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art { margin-top: 32px; }
+
+  body.mx main > .section.mx-tab .cards.mx-feature .mx-card-art img { width: 80%; }
+}
+
+/* ---------- Tienes más: document card + video (columns mx-brand) ---------- */
+body.mx main > .section.mx-tab .columns.mx-brand > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand > div > div:first-child {
+  flex: none;
+  box-sizing: border-box;
+  width: 55%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 36px 100px 36px 36px;
+  background: #f5efe8;
+  box-shadow: rgb(0 0 0 / 11%) 0 2px 10px 0;
+  color: #1e1117;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand > div > div:last-child {
+  flex: none;
+  width: 45%;
+  margin-left: -100px;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand h3 {
+  margin: 0 0 16px;
+  color: #1e1117;
+  font-family: var(--mx-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand p {
+  margin: 0;
+  font-family: var(--mx-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand p + p { margin-top: 24px; }
+
+body.mx main > .section.mx-tab .columns.mx-brand a.button:any-link {
+  margin: 0;
+  padding: 15px 30px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.mx main > .section.mx-tab .columns.mx-brand .mx-video {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.mx main > .section.mx-tab .columns-wrapper:has(> .columns.mx-brand) + .cards-wrapper { margin-top: 64px; }
+
+@media (width <= 768px) {
+  body.mx main > .section.mx-tab .columns.mx-brand > div {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body.mx main > .section.mx-tab .columns.mx-brand > div > div:first-child {
+    width: 100%;
+    padding: 36px 36px 130px;
+  }
+
+  body.mx main > .section.mx-tab .columns.mx-brand > div > div:last-child {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: -100px 0 0;
+  }
+
+  body.mx main > .section.mx-tab .columns.mx-brand .mx-video { width: 100%; }
+}
+
+@media (width < 720px) {
+  body.mx main > .section.mx-tab .columns.mx-brand .mx-video { width: 90%; }
+}
+
+@media (width < 600px) {
+  body.mx main > .section.mx-tab .columns.mx-brand p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  body.mx main > .section.mx-tab .columns.mx-brand p + p { margin-top: 27px; }
+}
+
+/* ---------- per-tab spacing (prod authoring differences) ---------- */
+
+/* PyME: subtitle 32px under the key points; Seguros list 64px under its title */
+body.mx main > .section.mx-tab[data-mx-tab="pyme"] > .default-content-wrapper > h3 { margin-top: 32px; }
+
+body.mx main > .section.mx-tab[data-mx-tab="pyme"] .cards.mx-boxes .mx-card-text ul { margin: 64px 0 32px; }
+
+body.mx main > .section.mx-tab[data-mx-tab="pyme"] > .default-content-wrapper > h2:has(> em:only-child) { margin-top: 32px; }
+
+/* Cuenta Digital: the charcoal box list keeps a 64px bottom margin */
+body.mx main > .section.mx-tab[data-mx-tab="cuenta-digital"] .cards.mx-boxes .mx-charcoal .mx-card-text ul { margin-bottom: 64px; }
+
+/* ScotiaMóvil: list -> button 16px in the first box, 32px + two blank lines in the second */
+body.mx main > .section.mx-tab[data-mx-tab="scotiamovil"] .cards.mx-boxes .mx-card:first-child ul + .button-wrapper { margin-top: 16px; }
+
+body.mx main > .section.mx-tab[data-mx-tab="scotiamovil"] .cards.mx-boxes .mx-card:nth-child(2) ul + .button-wrapper { margin-top: 80px; }
+
+/* Tienes más: two blank lines above the last key point button */
+body.mx main > .section.mx-tab[data-mx-tab="tienes-mas"] .cards.mx-keys .mx-card:nth-child(3) .mx-card-text .button-wrapper { margin-top: 50.4px; }
+
+/* PyME: three blank lines before the PyME ELITE link */
+body.mx main > .section.mx-tab[data-mx-tab="pyme"] .cards.mx-boxes .mx-card:first-child .mx-card-text > p.mx-link { margin-top: 72px; }
+
+/* ---------- button hover states (prod scotia-button variants) ---------- */
+body.mx main > .section.mx-tab a.button:any-link:hover { text-decoration: underline; }
+
+body.mx main > .section.mx-tab .cards.mx-tiles a.button:any-link:hover {
+  border-color: var(--mx-text);
+  background: #fff;
+  color: var(--mx-text);
+}
+
+body.mx main > .section.mx-tab :is(.cards.mx-boxes, .cards.mx-keys, .columns.mx-brand, .default-content-wrapper) a.button:any-link:hover {
+  border-color: var(--mx-text);
+  background: var(--mx-text);
+  color: #fff;
+}
+
+body.mx main > .section.mx-tab .cards.mx-feature a.button:any-link:hover {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}

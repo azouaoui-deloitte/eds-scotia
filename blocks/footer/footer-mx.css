@@ -61,6 +61,7 @@
   color: rgb(29, 29, 29);
   letter-spacing: normal;
   text-align: left;
+  box-sizing: border-box; /* prod html (scotia-grid: * { box-sizing: inherit }) */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
