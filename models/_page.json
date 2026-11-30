@@ -42,8 +42,14 @@
           "name": "twitter:card",
           "label": "Twitter Card",
           "options": [
-            { "name": "summary", "value": "summary" },
-            { "name": "summary_large_image", "value": "summary_large_image" }
+            {
+              "name": "summary",
+              "value": "summary"
+            },
+            {
+              "name": "summary_large_image",
+              "value": "summary_large_image"
+            }
           ]
         },
         {
@@ -110,9 +116,102 @@
           "name": "template",
           "label": "Template",
           "options": [
-            { "name": "Default", "value": "" },
-            { "name": "Product landing (L1)", "value": "l1" }
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Product landing (L1)",
+              "value": "l1"
+            }
           ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "robots",
+          "label": "Robots"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "theme",
+          "label": "Theme"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "og:title",
+          "label": "Open Graph title"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "og:description",
+          "label": "Open Graph description"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "og:image",
+          "label": "Open Graph image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "og:url",
+          "label": "Open Graph URL"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "og:site_name",
+          "label": "Open Graph site name"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "article:published_time",
+          "label": "Article published time"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "article:modified_time",
+          "label": "Article modified time"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "twitter:title",
+          "label": "Twitter title"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "twitter:description",
+          "label": "Twitter description"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "twitter:image",
+          "label": "Twitter image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "twitter:url",
+          "label": "Twitter URL"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jsonLd",
+          "multi": true,
+          "label": "JSON-LD (application/ld+json)"
         }
       ]
     }
