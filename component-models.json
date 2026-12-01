@@ -451,6 +451,18 @@
           {
             "name": "MX: más que un banco",
             "value": "mx-normativas"
+          },
+          {
+            "name": "MX: product intro",
+            "value": "mx-product-intro"
+          },
+          {
+            "name": "MX: product benefits",
+            "value": "mx-product-benefits"
+          },
+          {
+            "name": "MX: product steps",
+            "value": "mx-product-steps"
           }
         ]
       }
